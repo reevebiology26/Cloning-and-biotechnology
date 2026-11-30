@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR A-Level Biology: Cloning and Biotechnology (Ch. 22)</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons CDN -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts: Outfit, Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        reactor: {
+                            950: '#0a1016',
+                            900: '#121d27',
+                            800: '#1c2d3d',
+                            700: '#294158',
+                        },
+                        culture: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                        },
+                        broth: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                        },
+                        sterile: {
+                            50: '#f8fafc',
+                            100: '#f0f4f8',
+                            200: '#dde5ee',
+                            300: '#c3d1df',
+                        },
+                        crimson: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f0f4f8;
+            color: #121d27;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #dde5ee; }
+        ::-webkit-scrollbar-thumb { background: #0d9488; border-radius: 5px; }
+
+        /* Bioreactor & Sterile Culture Lab Splash Background */
+        .reactor-bg {
+            background-color: #0a1016;
+            background-image:
+                radial-gradient(circle at 18% 22%, rgba(20, 184, 166, 0.28) 0%, transparent 46%),
+                radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.24) 0%, transparent 48%),
+                linear-gradient(155deg, #121d27 0%, #0a1016 100%);
+        }
+
+        /* Theme Animations */
+        @keyframes bubbleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.34; }
+            50% { transform: translateY(-20px) rotate(12deg); opacity: 0.72; }
+        }
+        @keyframes flaskGlow {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 4px #14b8a6); }
+            45% { transform: scale(1.38) translateY(-3px) rotate(-8deg); filter: drop-shadow(0 0 18px #fbbf24); }
+        }
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px) rotate(-3deg); }
+            50% { transform: translateX(5px) rotate(3deg); }
+            75% { transform: translateX(-4px) rotate(-2deg); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-bubble-float { animation: bubbleFloat 8.5s ease-in-out infinite; }
+        .animate-flask-glow { animation: flaskGlow 0.55s ease-out; }
+        .animate-shake { animation: shakeError 0.4s ease-in-out; }
+        .animate-slide-in { animation: slideIn 0.3s ease-out forwards; }
+
+        /* Navigation Tabs */
+        .tab-btn { transition: all 0.2s ease; border-bottom: 4px solid transparent; }
+        .tab-btn.active {
+            border-bottom-color: #0d9488;
+            color: #0f766e;
+            background-color: #f0fdfa;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Tap-to-Place SVG Drop Zones */
+        .drop-zone {
+            transition: all 0.2s ease;
+            border: 2px dashed #0d9488;
+            cursor: pointer;
+        }
+        .drop-zone:hover {
+            background-color: #ccfbf1;
+            border-color: #0f766e;
+            transform: scale(1.03);
+        }
+        .drop-zone.zone-locked {
+            border: 2px solid #b45309;
+            background-color: #92400e !important;
+            color: #ffffff !important;
+            cursor: default;
+            transform: none;
+        }
+        .tap-chip {
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .tap-chip.selected {
+            background-color: #0d9488 !important;
+            color: #ffffff !important;
+            border-color: #115e59 !important;
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+        }
+        .tap-chip.used {
+            opacity: 0.35;
+            pointer-events: none;
+            text-decoration: line-through;
+        }
+
+        /* Fallback Process Sorter Cards */
+        .sort-card {
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+        .sort-card.selected-swap {
+            border-color: #0d9488 !important;
+            background-color: #f0fdfa !important;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.22);
+        }
+        .sort-card.locked-correct {
+            border-color: #d97706 !important;
+            background-color: #fffbeb !important;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen overflow-hidden" id="main-body">
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="fixed inset-0 z-50 reactor-bg flex flex-col items-center justify-center transition-opacity duration-700 p-4">
+        <!-- Ambient Biotechnology Icons -->
+        <div class="fixed inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute text-culture-400 text-5xl animate-bubble-float" style="top:14%; left:11%; animation-delay: 0s;"><i class="ph-duotone ph-flask"></i></div>
+            <div class="absolute text-broth-400 text-6xl animate-bubble-float" style="top:18%; left:81%; animation-delay: 2s;"><i class="ph-duotone ph-plant"></i></div>
+            <div class="absolute text-culture-500 text-4xl animate-bubble-float" style="top:75%; left:14%; animation-delay: 3.5s;"><i class="ph-duotone ph-petri-dish"></i></div>
+            <div class="absolute text-broth-200 text-5xl animate-bubble-float" style="top:74%; left:82%; animation-delay: 1.5s;"><i class="ph-duotone ph-dna"></i></div>
+        </div>
+
+        <div class="relative z-10 text-center flex flex-col items-center max-w-3xl bg-reactor-900/90 p-8 sm:p-10 rounded-3xl border-2 border-culture-500/60 shadow-[0_0_55px_rgba(20,184,166,0.28)] backdrop-blur-md">
+            <div class="bg-culture-500/15 p-4 rounded-2xl border border-culture-400/40 mb-4">
+                <i class="ph-duotone ph-flask text-6xl text-culture-400"></i>
+            </div>
+            <h2 class="text-culture-200 font-bold tracking-widest uppercase text-xs sm:text-sm mb-2">OCR A A-Level Biology • Chapter 22 (Mod. 6.2.1)</h2>
+            <h1 class="font-display text-4xl sm:text-6xl font-black text-white mb-4 tracking-tight">Cloning &amp; Biotechnology</h1>
+            <p class="text-broth-100 font-bold tracking-widest uppercase text-xs sm:text-sm mb-6 bg-broth-800/80 px-5 py-1.5 rounded-full border border-broth-400/40 shadow-inner">Created by Mr Reeve</p>
+            <p class="text-teal-100/85 font-medium mb-8 text-base sm:text-lg max-w-xl leading-relaxed">
+                Master natural &amp; artificial cloning, micropropagation, SCNT, aseptic culturing, industrial bioreactors, batch vs continuous fermentation, and immobilised enzymes.
+            </p>
+
+            <button onclick="enterApp()" class="bg-gradient-to-r from-culture-600 to-broth-600 hover:from-culture-700 hover:to-broth-700 text-white font-bold text-lg sm:text-xl py-4 px-10 rounded-full shadow-[0_0_25px_rgba(20,184,166,0.45)] transition-all transform hover:scale-105 hover:-translate-y-0.5 flex items-center gap-3 border border-culture-400/50">
+                <i class="ph-bold ph-flask text-2xl"></i> Start Bioreactor Lab
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN STICKY HEADER -->
+    <header class="bg-white shadow-md z-40 sticky top-0 border-b border-sterile-200 hidden" id="app-header">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-reactor-900 p-2.5 rounded-xl text-culture-400 shadow-inner border border-reactor-700">
+                    <i class="ph-fill ph-flask text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl text-reactor-900 leading-tight">Cloning &amp; Biotechnology</h1>
+                    <p class="text-culture-700 text-xs font-bold uppercase tracking-wider">OCR A A-Level Biology • Ch. 22</p>
+                </div>
+            </div>
+
+            <!-- Gamified Culture Streak Counter -->
+            <div id="streak-container" class="bg-sterile-50 border border-sterile-200 px-4 py-1.5 rounded-full flex items-center gap-3 shadow-sm">
+                <span id="streak-icon" class="text-2xl text-culture-600 inline-flex items-center justify-center transition-transform duration-200">
+                    <i class="ph-fill ph-flask"></i>
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-reactor-900 uppercase tracking-wide">
+                    Culture Streak: <span id="streak-counter" class="text-xl text-broth-600 font-black ml-1 font-mono">0</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex overflow-x-auto bg-sterile-50 border-t border-sterile-200 shadow-inner">
+            <div class="max-w-7xl mx-auto w-full flex">
+                <button onclick="switchTab('match')" id="nav-match" class="tab-btn active flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-sterile-100">
+                    <i class="ph-bold ph-arrows-merge text-lg"></i> Mix &amp; Match
+                </button>
+                <button onclick="switchTab('quiz')" id="nav-quiz" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-sterile-100">
+                    <i class="ph-bold ph-list-checks text-lg"></i> Knowledge Quiz
+                </button>
+                <button onclick="switchTab('long')" id="nav-long" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-sterile-100">
+                    <i class="ph-bold ph-pen-nib text-lg"></i> 6-Mark Questions
+                </button>
+                <button onclick="switchTab('lab')" id="nav-lab" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-sterile-100">
+                    <i class="ph-bold ph-petri-dish text-lg"></i> Bioreactor &amp; SCNT Lab
+                </button>
+                <button onclick="switchTab('resources')" id="nav-resources" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-sterile-100">
+                    <i class="ph-bold ph-book-open-text text-lg"></i> Exam Prep &amp; PAG 7
+                </button>
+                <button onclick="switchTab('dash')" id="nav-dash" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-sterile-100">
+                    <i class="ph-bold ph-chart-polar text-lg"></i> Dashboard
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-6xl mx-auto w-full p-4 sm:p-6 pb-24 hidden relative" id="main-content">
+
+        <!-- TAB 1: MIX & MATCH (18 Marks) -->
+        <div id="tab-match" class="tab-content active animate-slide-in">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-sterile-200">
+                <div class="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-sterile-200 pb-4">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-reactor-900 flex items-center gap-2">
+                            <i class="ph-fill ph-arrows-merge text-culture-600"></i> Key Terminology
+                        </h2>
+                        <p class="text-slate-500 text-sm mt-1">Match the OCR A Chapter 22 terms to their exact definitions. (Round <span id="match-round" class="font-bold text-culture-700">1</span> of 3)</p>
+                    </div>
+                    <div class="font-bold text-reactor-900 bg-sterile-50 border border-sterile-200 px-4 py-2 rounded-xl self-start sm:self-auto">
+                        Score: <span id="match-score" class="text-culture-600 font-mono">0</span> / 18
+                    </div>
+                </div>
+
+                <div id="match-complete" class="hidden text-center py-12 bg-culture-50 border border-culture-500 rounded-2xl text-culture-800">
+                    <i class="ph-fill ph-check-circle text-6xl mb-3 text-culture-600"></i>
+                    <h3 class="font-display text-2xl font-bold">Terminology Mastered!</h3>
+                    <p class="text-culture-700 text-sm mt-1">All 18 Cloning &amp; Biotechnology specification definitions matched accurately.</p>
+                </div>
+
+                <div id="match-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-3" id="match-col-q"></div>
+                    <div class="space-y-3" id="match-col-a"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: KNOWLEDGE QUIZ (30 Marks) -->
+        <div id="tab-quiz" class="tab-content animate-slide-in">
+            <div class="max-w-3xl mx-auto bg-reactor-900 p-6 sm:p-8 rounded-2xl shadow-xl text-white border-2 border-culture-500/50">
+                <div class="mb-6 flex justify-between items-end border-b border-reactor-700 pb-4">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold flex items-center gap-2 text-culture-400">
+                            <i class="ph-fill ph-list-checks"></i> Knowledge Quiz
+                        </h2>
+                        <p class="text-teal-100/80 text-sm mt-1">Mastery Loop: missed questions return at the end until you achieve 30/30.</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-broth-400 font-bold uppercase tracking-wider">Mastered</div>
+                        <div class="text-3xl font-black text-white font-mono" id="quiz-progress">0 / 30</div>
+                    </div>
+                </div>
+
+                <div id="quiz-complete" class="hidden text-center py-10">
+                    <i class="ph-fill ph-seal-check text-7xl text-culture-400 mb-4 animate-bounce"></i>
+                    <h3 class="font-display text-3xl font-bold mb-2">100% Quiz Mastery!</h3>
+                    <p class="text-teal-100/80">You conquered all 30 Chapter 22 Cloning &amp; Biotechnology questions.</p>
+                </div>
+
+                <div id="quiz-container">
+                    <div id="quiz-retry-badge" class="hidden inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-broth-500/20 text-broth-200 border border-broth-400/40 px-3 py-1 rounded-full mb-4">
+                        <i class="ph-bold ph-arrows-clockwise"></i> Retry Queue Review
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold mb-6 leading-relaxed" id="quiz-question">Loading...</h3>
+                    <div class="space-y-3" id="quiz-options"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: 6-MARK QUESTIONS (36 Marks) -->
+        <div id="tab-long" class="tab-content animate-slide-in">
+            <div class="mb-6 border-b border-sterile-200 pb-4 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-reactor-900 flex items-center gap-2">
+                        <i class="ph-fill ph-pen-nib text-culture-600"></i> 6-Mark Extended Response
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">Write your answer, reveal the leveled OCR A model answers, and self-assess (0–6 marks).</p>
+                </div>
+                <div class="font-bold text-reactor-900 bg-white border border-sterile-200 px-4 py-2 rounded-xl self-start sm:self-auto">
+                    Score: <span id="long-score-live" class="text-culture-600 font-mono">0</span> / 36
+                </div>
+            </div>
+            <div id="long-list" class="space-y-8"></div>
+        </div>
+
+        <!-- TAB 4: INTERACTIVE BIOREACTOR & SCNT LAB (10 Marks — Dual Mode) -->
+        <div id="tab-lab" class="tab-content animate-slide-in">
+            <div class="mb-5 border-b border-sterile-200 pb-4 flex flex-col md:flex-row md:justify-between md:items-end gap-3">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-reactor-900 flex items-center gap-2">
+                        <i class="ph-fill ph-petri-dish text-culture-600"></i> Bioreactor &amp; SCNT Cloning Lab
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1" id="lab-subtitle">Tap a label from the bank, then tap the matching drop zone on the biotechnology diagram. (2 diagrams × 5 marks)</p>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <button onclick="toggleLabMode()" id="lab-mode-toggle" class="bg-sterile-200 hover:bg-sterile-300 text-reactor-900 font-bold text-xs px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-1.5">
+                        <i class="ph-bold ph-swap"></i> Switch to Process Sorter
+                    </button>
+                    <div class="font-bold text-reactor-900 bg-white border border-sterile-200 px-4 py-2 rounded-xl">
+                        Score: <span id="lab-score" class="text-culture-600 font-mono">0</span> / 10
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE A: TAP-TO-PLACE BIOTECH DIAGRAMS (Default) -->
+            <div id="lab-mode-diagram">
+                <div class="flex gap-3 mb-5">
+                    <button onclick="showSvgSlide(0)" id="svg-tab-0" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-culture-600 bg-culture-600 text-white shadow-sm transition-all">
+                        Diagram 1: Industrial Bioreactor Design (5 Marks)
+                    </button>
+                    <button onclick="showSvgSlide(1)" id="svg-tab-1" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-sterile-200 bg-white text-slate-700 hover:border-culture-500 transition-all">
+                        Diagram 2: Somatic Cell Nuclear Transfer — SCNT (5 Marks)
+                    </button>
+                </div>
+
+                <!-- SVG Slide 1: Industrial Bioreactor Vessel -->
+                <div id="svg-slide-0" class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-sterile-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-reactor-900">Diagram 1: Controlled Industrial Fermenter (Bioreactor)</h3>
+                        <button onclick="showSvgSlide(1)" class="bg-culture-600 hover:bg-culture-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1">
+                            Next Diagram <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row gap-6">
+                        <div class="flex-1 bg-sterile-50 rounded-2xl border border-sterile-200 relative h-96 overflow-hidden">
+                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 380" preserveAspectRatio="none">
+                                <!-- Motor at Top -->
+                                <rect x="275" y="12" width="50" height="32" rx="6" fill="#121d27" />
+                                <text x="300" y="32" text-anchor="middle" font-size="10" font-weight="800" fill="#2dd4bf">MOTOR</text>
+                                <!-- Cooling Water Jacket (Outer Blue Wrap) -->
+                                <rect x="176" y="74" width="248" height="252" rx="28" fill="#ccfbf1" stroke="#0d9488" stroke-width="3" />
+                                <!-- Inner Stainless Steel Fermenter Vessel -->
+                                <rect x="196" y="64" width="208" height="248" rx="22" fill="#fffbeb" stroke="#1c2d3d" stroke-width="3.5" />
+                                <!-- Liquid Culture Broth Level -->
+                                <path d="M 198 122 L 402 122 L 402 292 Q 402 310 384 310 L 216 310 Q 198 310 198 292 Z" fill="#fde68a" opacity="0.72" />
+                                <!-- Central Impeller Shaft & Paddles -->
+                                <line x1="300" y1="44" x2="300" y2="275" stroke="#121d27" stroke-width="5" />
+                                <rect x="242" y="168" width="116" height="12" rx="4" fill="#1c2d3d" />
+                                <rect x="242" y="232" width="116" height="12" rx="4" fill="#1c2d3d" />
+                                <!-- Sparger Ring & Air Bubbles at Bottom -->
+                                <rect x="245" y="286" width="110" height="10" rx="5" fill="#0d9488" />
+                                <line x1="300" y1="296" x2="300" y2="352" stroke="#0d9488" stroke-width="4" />
+                                <circle cx="265" cy="272" r="4" fill="#14b8a6" />
+                                <circle cx="285" cy="256" r="3.5" fill="#14b8a6" />
+                                <circle cx="322" cy="268" r="4" fill="#14b8a6" />
+                                <circle cx="340" cy="248" r="3.5" fill="#14b8a6" />
+                                <!-- Top Pipes: Nutrient/Inoculum Inlet (Left) & Exhaust Filter (Right) -->
+                                <path d="M 162 42 L 230 42 L 230 72" fill="none" stroke="#b45309" stroke-width="4" />
+                                <path d="M 370 72 L 370 36 L 445 36" fill="none" stroke="#475569" stroke-width="4" />
+                                <!-- Probes on Right Side -->
+                                <line x1="404" y1="158" x2="455" y2="158" stroke="#dc2626" stroke-width="4" />
+                                <rect x="455" y="144" width="16" height="28" rx="3" fill="#dc2626" />
+                                <!-- Cooling Jacket Ports on Left Side -->
+                                <line x1="138" y1="135" x2="176" y2="135" stroke="#0284c7" stroke-width="4" />
+                                <line x1="138" y1="265" x2="176" y2="265" stroke="#0284c7" stroke-width="4" />
+                                <text x="155" y="284" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">COLD H₂O IN</text>
+                            </svg>
+
+                            <!-- 5 Clickable Drop Zones (Perimeter layout — zero overlap) -->
+                            <div class="drop-zone absolute top-[6%] left-[3%] w-32 bg-white/95 p-1.5 text-[10px] text-center font-bold text-broth-800 rounded-lg shadow" onclick="handleSvgZoneClick(1, this)">Zone 1 (Top-left pipe)</div>
+                            <div class="drop-zone absolute top-[44%] left-[2%] w-32 bg-white/95 p-1.5 text-[10px] text-center font-bold text-culture-800 rounded-lg shadow" onclick="handleSvgZoneClick(2, this)">Zone 2 (Outer jacket)</div>
+                            <div class="drop-zone absolute top-[12%] right-[3%] w-32 bg-white/95 p-1.5 text-[10px] text-center font-bold text-slate-800 rounded-lg shadow" onclick="handleSvgZoneClick(3, this)">Zone 3 (Top-right vent)</div>
+                            <div class="drop-zone absolute top-[42%] right-[2%] w-32 bg-white/95 p-1.5 text-[10px] text-center font-bold text-crimson-600 rounded-lg shadow" onclick="handleSvgZoneClick(4, this)">Zone 4 (Red sensor)</div>
+                            <div class="drop-zone absolute bottom-[5%] right-[16%] w-36 bg-white/95 p-1.5 text-[10px] text-center font-bold text-culture-800 rounded-lg shadow" onclick="handleSvgZoneClick(5, this)">Zone 5 (Bottom bubbles)</div>
+                        </div>
+
+                        <!-- Label Bank 1 -->
+                        <div class="w-full lg:w-1/3 flex flex-col gap-2.5" id="svg-bank-0">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Diagram 1 Label Bank:</p>
+                            <div class="tap-chip bg-reactor-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-reactor-700" data-id="4" onclick="handleSvgChipClick(4, this)">pH &amp; temperature probes (trigger acid/alkali &amp; cooling)</div>
+                            <div class="tap-chip bg-reactor-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-reactor-700" data-id="2" onclick="handleSvgChipClick(2, this)">Water cooling jacket (removes respiratory metabolic heat)</div>
+                            <div class="tap-chip bg-reactor-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-reactor-700" data-id="5" onclick="handleSvgChipClick(5, this)">Sterile air sparger (supplies O₂ for aerobic respiration)</div>
+                            <div class="tap-chip bg-reactor-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-reactor-700" data-id="1" onclick="handleSvgChipClick(1, this)">Sterile nutrient &amp; inoculum inlet (aseptic feed entry)</div>
+                            <div class="tap-chip bg-reactor-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-reactor-700" data-id="3" onclick="handleSvgChipClick(3, this)">Exhaust outlet with filter (vents CO₂; prevents pressure)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SVG Slide 2: Somatic Cell Nuclear Transfer (SCNT) Workflow -->
+                <div id="svg-slide-1" class="hidden bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-sterile-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-reactor-900">Diagram 2: Animal Cloning by Somatic Cell Nuclear Transfer (SCNT)</h3>
+                        <button onclick="showSvgSlide(0)" class="bg-sterile-200 hover:bg-sterile-300 text-reactor-900 px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1">
+                            <i class="ph-bold ph-arrow-left"></i> Back
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row gap-6">
+                        <div class="flex-1 bg-sterile-50 rounded-2xl border border-sterile-200 relative h-96 overflow-hidden">
+                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 380" preserveAspectRatio="none">
+                                <!-- Top-Left: Somatic Donor Cell (2n) -->
+                                <circle cx="96" cy="92" r="40" fill="#ccfbf1" stroke="#0d9488" stroke-width="3" />
+                                <circle cx="96" cy="92" r="16" fill="#0f766e" />
+                                <text x="96" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">2n</text>
+
+                                <!-- Bottom-Left: Egg Donor Oocyte (Enucleated) -->
+                                <circle cx="96" cy="272" r="44" fill="#fef3c7" stroke="#d97706" stroke-width="3" />
+                                <circle cx="96" cy="272" r="13" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3,2" />
+                                <line x1="112" y1="272" x2="152" y2="305" stroke="#dc2626" stroke-width="2.5" />
+                                <text x="158" y="314" font-size="10" font-weight="800" fill="#dc2626">n REMOVED</text>
+
+                                <!-- Converging Arrows to Centre Electrofusion -->
+                                <path d="M 140 105 L 252 168" fill="none" stroke="#0d9488" stroke-width="3" />
+                                <path d="M 144 260 L 252 198" fill="none" stroke="#d97706" stroke-width="3" />
+
+                                <!-- Centre: Fused Reconstructed Diploid Cell + Electric Pulse -->
+                                <circle cx="300" cy="184" r="46" fill="#fef3c7" stroke="#121d27" stroke-width="3.5" />
+                                <circle cx="300" cy="184" r="17" fill="#0f766e" />
+                                <text x="300" y="188" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">2n</text>
+                                <text x="300" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#d97706">⚡ ELECTRIC PULSE</text>
+
+                                <!-- Arrow to Right Top: Mitosis / Early Embryo -->
+                                <line x1="350" y1="168" x2="438" y2="122" stroke="#121d27" stroke-width="3" />
+                                <circle cx="485" cy="100" r="18" fill="#99f6e4" stroke="#0f766e" stroke-width="2" />
+                                <circle cx="512" cy="100" r="18" fill="#99f6e4" stroke="#0f766e" stroke-width="2" />
+                                <circle cx="498" cy="122" r="18" fill="#99f6e4" stroke="#0f766e" stroke-width="2" />
+
+                                <!-- Arrow Down to Surrogate Uterus & Cloned Offspring -->
+                                <line x1="498" y1="146" x2="498" y2="218" stroke="#0f766e" stroke-width="3" />
+                                <rect x="415" y="224" width="166" height="58" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5" />
+                                <text x="498" y="248" text-anchor="middle" font-size="11" font-weight="800" fill="#115e59">IMPLANTATION</text>
+                                <text x="498" y="266" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">→ Cloned Lamb (Dolly)</text>
+                            </svg>
+
+                            <!-- 5 Clickable Drop Zones -->
+                            <div class="drop-zone absolute top-[4%] left-[2%] w-36 bg-white/95 p-1.5 text-[10px] text-center font-bold text-culture-800 rounded-lg shadow" onclick="handleSvgZoneClick(6, this)">Zone 6 (Top-left 2n)</div>
+                            <div class="drop-zone absolute bottom-[4%] left-[2%] w-36 bg-white/95 p-1.5 text-[10px] text-center font-bold text-broth-800 rounded-lg shadow" onclick="handleSvgZoneClick(7, this)">Zone 7 (Bottom-left egg)</div>
+                            <div class="drop-zone absolute bottom-[16%] left-[35%] w-32 bg-white/95 p-1.5 text-[10px] text-center font-bold text-reactor-900 rounded-lg shadow" onclick="handleSvgZoneClick(8, this)">Zone 8 (Centre pulse)</div>
+                            <div class="drop-zone absolute top-[4%] right-[3%] w-36 bg-white/95 p-1.5 text-[10px] text-center font-bold text-culture-800 rounded-lg shadow" onclick="handleSvgZoneClick(9, this)">Zone 9 (Cluster of cells)</div>
+                            <div class="drop-zone absolute bottom-[4%] right-[3%] w-40 bg-white/95 p-1.5 text-[10px] text-center font-bold text-broth-800 rounded-lg shadow" onclick="handleSvgZoneClick(10, this)">Zone 10 (Final clone)</div>
+                        </div>
+
+                        <!-- Label Bank 2 -->
+                        <div class="w-full lg:w-1/3 flex flex-col gap-2.5" id="svg-bank-1">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Diagram 2 Label Bank:</p>
+                            <div class="tap-chip bg-reactor-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-reactor-700" data-id="8" onclick="handleSvgChipClick(8, this)">Electrofusion fuses somatic cell &amp; triggers mitosis</div>
+                            <div class="tap-chip bg-reactor-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-reactor-700" data-id="6" onclick="handleSvgChipClick(6, this)">Diploid somatic nucleus from adult udder donor</div>
+                            <div class="tap-chip bg-reactor-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-reactor-700" data-id="10" onclick="handleSvgChipClick(10, this)">Surrogate mother births clone matching somatic donor</div>
+                            <div class="tap-chip bg-reactor-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-reactor-700" data-id="7" onclick="handleSvgChipClick(7, this)">Enucleated oocyte (haploid nucleus removed)</div>
+                            <div class="tap-chip bg-reactor-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-reactor-700" data-id="9" onclick="handleSvgChipClick(9, this)">Early embryo cultured in vitro by mitotic division</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE B: FALLBACK PROCESS SORTER (10 Marks: 2 x 5 Steps) -->
+            <div id="lab-mode-sorter" class="hidden">
+                <div class="flex gap-3 mb-5">
+                    <button onclick="showSorterStage(0)" id="sort-tab-0" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-culture-600 bg-culture-600 text-white shadow-sm transition-all">
+                        Stage 1: Plant Micropropagation (5 Marks)
+                    </button>
+                    <button onclick="showSorterStage(1)" id="sort-tab-1" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-sterile-200 bg-white text-slate-700 hover:border-culture-500 transition-all">
+                        Stage 2: SCNT Animal Cloning (5 Marks)
+                    </button>
+                </div>
+
+                <div id="sorter-stage-0" class="bg-white p-6 rounded-2xl shadow-sm border border-sterile-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-reactor-900">Stage 1: Plant Tissue Culture (Micropropagation) Workflow</h3>
+                        <span id="sorter-badge-0" class="text-xs font-bold bg-sterile-100 text-slate-700 px-3 py-1 rounded-lg">0 / 5 Locked</span>
+                    </div>
+                    <div id="sorter-list-0" class="space-y-3 mb-5"></div>
+                    <div id="sorter-fb-0" class="hidden mb-4 p-3 rounded-xl text-sm font-semibold"></div>
+                    <div class="flex gap-3">
+                        <button onclick="checkSorterOrder(0)" id="sorter-check-0" class="bg-culture-600 hover:bg-culture-700 text-white font-bold py-3 px-6 rounded-xl shadow text-sm">Check Stage 1 Order</button>
+                        <button onclick="showSorterStage(1)" class="bg-sterile-100 hover:bg-sterile-200 text-reactor-900 font-bold py-3 px-5 rounded-xl text-sm ml-auto">Next Stage <i class="ph-bold ph-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div id="sorter-stage-1" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-sterile-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-reactor-900">Stage 2: Somatic Cell Nuclear Transfer (Dolly the Sheep)</h3>
+                        <span id="sorter-badge-1" class="text-xs font-bold bg-sterile-100 text-slate-700 px-3 py-1 rounded-lg">0 / 5 Locked</span>
+                    </div>
+                    <div id="sorter-list-1" class="space-y-3 mb-5"></div>
+                    <div id="sorter-fb-1" class="hidden mb-4 p-3 rounded-xl text-sm font-semibold"></div>
+                    <div class="flex gap-3">
+                        <button onclick="checkSorterOrder(1)" id="sorter-check-1" class="bg-broth-600 hover:bg-broth-700 text-white font-bold py-3 px-6 rounded-xl shadow text-sm">Check Stage 2 Order</button>
+                        <button onclick="showSorterStage(0)" class="bg-sterile-100 hover:bg-sterile-200 text-reactor-900 font-bold py-3 px-5 rounded-xl text-sm ml-auto"><i class="ph-bold ph-arrow-left"></i> Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: EXAM PREP & PAG 7 -->
+        <div id="tab-resources" class="tab-content animate-slide-in">
+            <div class="mb-6 border-b border-sterile-200 pb-4">
+                <h2 class="font-display text-2xl font-bold text-reactor-900 flex items-center gap-2">
+                    <i class="ph-fill ph-book-open-text text-culture-600"></i> Exam Prep, PAG 7 &amp; Immobilised Enzymes
+                </h2>
+                <p id="resources-intro" class="text-slate-500 text-sm mt-1">Complete your reflection action plan to unlock external revision links, batch vs continuous fermentation tables, and PAG 7 serial dilution guides (up to +6 bonus marks).</p>
+            </div>
+
+            <!-- Action Plan Gate -->
+            <div id="action-plan-section" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-sterile-200 mb-6">
+                <h3 class="font-display text-xl font-bold text-reactor-900 mb-2">Identify how you will improve your score:</h3>
+                <p class="text-sm text-slate-500 mb-6">Select at least two meaningful next steps (+3 bonus marks per valid action, capped at +6 marks so your total is out of 100).</p>
+
+                <div class="space-y-4 mb-6">
+                    <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-sterile-50">
+                        <input type="checkbox" id="chk-pastPapers" onchange="toggleAction('pastPapers')" class="w-5 h-5 accent-culture-600 rounded">
+                        <span class="font-medium text-slate-800">Complete OCR A Module 6.2.1 Cloning &amp; Biotechnology past paper questions</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-sterile-50">
+                        <input type="checkbox" id="chk-rewatchPAGs" onchange="toggleAction('rewatchPAGs')" class="w-5 h-5 accent-culture-600 rounded">
+                        <span class="font-medium text-slate-800">Review PAG 7 (Aseptic Culturing &amp; Serial Dilution) and immobilised enzyme methods</span>
+                    </label>
+
+                    <div class="p-2 rounded-lg hover:bg-sterile-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-flashcards" onchange="toggleAction('flashcards')" class="w-5 h-5 accent-culture-600 rounded">
+                            <span class="font-medium text-slate-800">Create flashcards based on a weak 6-mark question</span>
+                        </label>
+                        <div id="input-flashcards" class="hidden ml-8 mt-2">
+                            <input type="text" id="val-flashcards" placeholder="Which 6-mark topic was weakest?" class="w-full sm:w-2/3 p-2.5 border border-sterile-300 rounded-lg outline-none focus:border-culture-600 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg hover:bg-sterile-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-glossary" onchange="toggleAction('glossary')" class="w-5 h-5 accent-culture-600 rounded">
+                            <span class="font-medium text-slate-800">Write a glossary of key cloning &amp; fermentation terms</span>
+                        </label>
+                        <div id="input-glossary" class="hidden ml-8 mt-2">
+                            <input type="text" id="val-glossary" placeholder="Name 3 words you struggled with (e.g., explant, callus, entrapment)..." class="w-full sm:w-2/3 p-2.5 border border-sterile-300 rounded-lg outline-none focus:border-culture-600 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg hover:bg-sterile-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-copyWork" onchange="toggleAction('copyWork')" class="w-5 h-5 accent-culture-600 rounded">
+                            <span class="font-medium text-slate-800">Copy up missed class notes</span>
+                        </label>
+                        <div id="input-copyWork" class="hidden ml-8 mt-2 flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="val-copyWho" placeholder="Who will you copy from?" class="w-full sm:w-1/3 p-2.5 border border-sterile-300 rounded-lg outline-none focus:border-culture-600 text-sm">
+                            <input type="date" id="val-copyDate" class="w-full sm:w-1/3 p-2.5 border border-sterile-300 rounded-lg outline-none focus:border-culture-600 text-sm text-slate-600">
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg hover:bg-sterile-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-seeTeacher" onchange="toggleAction('seeTeacher')" class="w-5 h-5 accent-culture-600 rounded">
+                            <span class="font-medium text-slate-800">Approach my teacher independently for help</span>
+                        </label>
+                        <div id="input-seeTeacher" class="hidden ml-8 mt-2">
+                            <input type="date" id="val-seeTeacher" class="w-full sm:w-1/3 p-2.5 border border-sterile-300 rounded-lg outline-none focus:border-culture-600 text-sm text-slate-600">
+                        </div>
+                    </div>
+
+                    <label class="flex items-center gap-3 cursor-pointer mt-4 pt-4 border-t border-sterile-200 p-2">
+                        <input type="checkbox" id="chk-none" onchange="toggleAction('none')" class="w-5 h-5 accent-crimson-600 rounded">
+                        <span class="font-bold text-slate-500">None of the above</span>
+                    </label>
+                </div>
+
+                <button onclick="submitActionPlan()" class="bg-culture-600 hover:bg-culture-700 text-white font-bold py-3.5 px-7 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+                    Submit Action Plan &amp; Unlock Resources <i class="ph-bold ph-lock-open"></i>
+                </button>
+            </div>
+
+            <!-- Unlocked Resource Grid -->
+            <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+                <!-- PMT Module 6 -->
+                <a href="https://www.physicsandmathstutor.com/biology-revision/a-level-ocr-a/module-6/" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-2xl border-2 border-sterile-200 hover:border-culture-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-culture-50 p-4 rounded-full mb-4 text-culture-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-exam text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-reactor-900">Physics &amp; Maths Tutor</h3>
+                    <p class="text-sm text-slate-500 mb-4">Official OCR A Module 6.2.1 Cloning &amp; Biotechnology past papers and mark schemes.</p>
+                    <span class="text-culture-700 font-bold text-sm uppercase tracking-wider flex items-center gap-1 mt-auto">Open Resource <i class="ph-bold ph-arrow-up-right"></i></span>
+                </a>
+
+                <!-- Bozeman Science: Microbes & Biotech -->
+                <a href="https://www.youtube.com/results?search_query=bozeman+science+cloning+biotechnology+bacteria+growth" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-2xl border-2 border-sterile-200 hover:border-crimson-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-red-50 p-4 rounded-full mb-4 text-crimson-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-youtube-logo text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-reactor-900">Bozeman Science</h3>
+                    <p class="text-sm text-slate-500 mb-4">Clear video explanations of cloning techniques, microbial culturing, and biotechnology.</p>
+                    <span class="text-crimson-600 font-bold text-sm uppercase tracking-wider flex items-center gap-1 mt-auto">Watch Videos <i class="ph-bold ph-arrow-up-right"></i></span>
+                </a>
+
+                <!-- Freesciencelessons -->
+                <a href="https://www.youtube.com/results?search_query=freesciencelessons+a+level+biology+cloning+biotechnology+immobilised+enzymes+fermenters" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-2xl border-2 border-sterile-200 hover:border-broth-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-broth-50 p-4 rounded-full mb-4 text-broth-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-video text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-reactor-900">FSL: Cloning &amp; Biotech</h3>
+                    <p class="text-sm text-slate-500 mb-4">Concise A-Level revision videos on micropropagation, SCNT, fermenters, and immobilised enzymes.</p>
+                    <span class="text-broth-700 font-bold text-sm uppercase tracking-wider flex items-center gap-1 mt-auto">Watch Videos <i class="ph-bold ph-arrow-up-right"></i></span>
+                </a>
+
+                <!-- Batch vs Continuous Modal Trigger -->
+                <div class="bg-white p-6 rounded-2xl border-2 border-sterile-200 hover:border-culture-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-culture-50 p-4 rounded-full mb-4 text-culture-700 group-hover:scale-110 transition-transform"><i class="ph-fill ph-factory text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-reactor-900">Fermenter Guide:<br>Batch vs Continuous</h3>
+                    <p class="text-sm text-slate-500 mb-4">Primary vs secondary metabolites, penicillin vs mycoprotein, and contamination risk.</p>
+                    <button onclick="openModal('modal-fermenter')" class="mt-auto text-white bg-culture-600 hover:bg-culture-700 py-2.5 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 w-full transition-colors">
+                        <i class="ph-bold ph-book-open"></i> Read Fermenter Guide
+                    </button>
+                </div>
+
+                <!-- Immobilised Enzymes Modal Trigger -->
+                <div class="bg-white p-6 rounded-2xl border-2 border-sterile-200 hover:border-broth-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-broth-50 p-4 rounded-full mb-4 text-broth-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-circles-three-plus text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-reactor-900">Enzyme Guide:<br>4 Immobilisation Methods</h3>
+                    <p class="text-sm text-slate-500 mb-4">Adsorption, covalent bonding, entrapment, membrane separation, and commercial uses.</p>
+                    <button onclick="openModal('modal-enzymes')" class="mt-auto text-white bg-broth-600 hover:bg-broth-700 py-2.5 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 w-full transition-colors">
+                        <i class="ph-bold ph-book-open"></i> Read Enzyme Guide
+                    </button>
+                </div>
+
+                <!-- PAG 7 Serial Dilution & Growth Maths Modal Trigger -->
+                <div class="bg-white p-6 rounded-2xl border-2 border-sterile-200 hover:border-reactor-900 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-sterile-100 p-4 rounded-full mb-4 text-reactor-900 group-hover:scale-110 transition-transform"><i class="ph-fill ph-petri-dish text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-reactor-900">PAG 7 &amp; Maths:<br>Serial Dilution &amp; 2<sup>n</sup></h3>
+                    <p class="text-sm text-slate-500 mb-4">Aseptic technique, viable CFU plate counts, turbidimetry, and bacterial growth maths.</p>
+                    <button onclick="openModal('modal-pag7')" class="mt-auto text-white bg-reactor-900 hover:bg-reactor-800 py-2.5 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 w-full transition-colors">
+                        <i class="ph-bold ph-book-open"></i> Read PAG 7 Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: DASHBOARD & REPORT GENERATOR -->
+        <div id="tab-dash" class="tab-content animate-slide-in">
+            <div class="max-w-3xl mx-auto bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-sterile-200 relative overflow-hidden">
+                <i class="ph-duotone ph-flask text-[15rem] absolute -top-10 -right-10 text-sterile-100 pointer-events-none"></i>
+
+                <h2 class="font-display text-3xl font-bold text-reactor-900 mb-2 relative z-10">Revision Dashboard</h2>
+                <p class="text-sm text-slate-500 mb-8 border-b border-sterile-200 pb-4 relative z-10">Core sections total 94 marks. Completing 2 reflection actions in Exam Prep adds +6 bonus marks for a total out of 100.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 relative z-10">
+                    <div class="bg-sterile-50 p-5 rounded-2xl border border-sterile-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-arrows-merge text-culture-600 text-lg"></i> Mix &amp; Match
+                        </div>
+                        <div class="text-3xl font-black text-reactor-900 font-mono"><span id="dash-match">0</span> <span class="text-lg text-slate-400 font-medium">/ 18</span></div>
+                    </div>
+                    <div class="bg-sterile-50 p-5 rounded-2xl border border-sterile-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-list-checks text-broth-600 text-lg"></i> Knowledge Quiz
+                        </div>
+                        <div class="text-3xl font-black text-reactor-900 font-mono"><span id="dash-quiz">0</span> <span class="text-lg text-slate-400 font-medium">/ 30</span></div>
+                    </div>
+                    <div class="bg-sterile-50 p-5 rounded-2xl border border-sterile-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-pen-nib text-culture-700 text-lg"></i> 6-Mark Questions
+                        </div>
+                        <div class="text-3xl font-black text-reactor-900 font-mono"><span id="dash-long">0</span> <span class="text-lg text-slate-400 font-medium">/ 36</span></div>
+                    </div>
+                    <div class="bg-sterile-50 p-5 rounded-2xl border border-sterile-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-petri-dish text-broth-700 text-lg"></i> Bioreactor &amp; SCNT Lab
+                        </div>
+                        <div class="text-3xl font-black text-reactor-900 font-mono"><span id="dash-lab">0</span> <span class="text-lg text-slate-400 font-medium">/ 10</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-culture-50 border border-culture-200 rounded-2xl p-4 mb-8 flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-2 text-sm font-bold text-culture-800">
+                        <i class="ph-fill ph-sparkle text-broth-600 text-xl"></i> Reflection Action Plan Bonus
+                    </div>
+                    <div class="text-xl font-black text-culture-700 font-mono">+<span id="dash-bonus">0</span> <span class="text-sm font-semibold text-culture-600">/ 6</span></div>
+                </div>
+
+                <button onclick="openModal('name-modal')" class="w-full bg-gradient-to-r from-culture-600 to-broth-600 hover:from-culture-700 hover:to-broth-700 text-white font-bold uppercase tracking-widest py-4 rounded-xl shadow-lg transition-transform transform hover:-translate-y-0.5 text-base sm:text-lg flex justify-center items-center gap-3 relative z-10">
+                    <i class="ph-bold ph-printer text-2xl"></i> Generate Mark Report
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- NAME VERIFICATION MODAL -->
+    <div id="name-modal" class="fixed inset-0 bg-reactor-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-8 rounded-2xl max-w-sm w-full shadow-2xl relative border-t-8 border-culture-600 animate-slide-in text-center">
+            <i class="ph-fill ph-student text-5xl text-reactor-900 mb-2"></i>
+            <h2 class="font-display text-2xl font-bold text-reactor-900 mb-2">Student Verification</h2>
+            <p class="text-slate-500 font-medium mb-5 text-sm">Enter your full name for the official screenshot report.</p>
+            <input type="text" id="student-name-input" class="w-full p-3 border-2 rounded-xl outline-none transition-colors border-sterile-200 focus:border-culture-600 mb-2 bg-sterile-50 text-center font-bold text-lg text-reactor-900" placeholder="Your Name">
+            <p id="name-error" class="text-xs font-bold text-crimson-600 mb-4 hidden">Please enter your name before generating the report.</p>
+            <button onclick="generateScorecard()" class="w-full py-3 bg-culture-600 hover:bg-culture-700 text-white rounded-xl transition-colors font-bold shadow-md mt-2">Generate Report</button>
+            <button onclick="closeModals()" class="mt-3 text-sm text-slate-400 hover:text-slate-600 font-medium">Cancel</button>
+        </div>
+    </div>
+
+    <!-- SCORECARD REPORT MODAL -->
+    <div id="scorecard-modal" class="fixed inset-0 bg-reactor-950/90 z-[60] hidden items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl max-w-md w-full shadow-[0_0_50px_rgba(20,184,166,0.3)] relative border-4 border-culture-500 max-h-[95vh] overflow-y-auto animate-slide-in">
+            <button onclick="closeModals()" class="absolute top-4 right-4 text-slate-400 hover:text-crimson-600 transition-colors">
+                <i class="ph-fill ph-x-circle text-3xl"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="animate-flask-glow inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-culture-50 text-culture-600 mb-2 border border-culture-200">
+                    <i class="ph-fill ph-flask text-4xl"></i>
+                </div>
+                <h2 class="font-display text-3xl font-extrabold text-reactor-900 leading-tight">Cloning &amp; Biotechnology</h2>
+                <p class="text-culture-700 font-bold mt-1 uppercase tracking-widest text-xs">OCR A A-Level Biology • Ch. 22 Mark Report</p>
+            </div>
+
+            <div class="bg-sterile-50 p-5 rounded-2xl border border-sterile-200 mb-5">
+                <div class="flex justify-between items-center border-b border-sterile-200 pb-3 mb-3">
+                    <span class="text-slate-500 font-bold uppercase tracking-wider text-xs">Student</span>
+                    <span class="font-bold text-reactor-900 text-base" id="sc-name"></span>
+                </div>
+
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-slate-600 font-medium">Mix &amp; Match</span>
+                        <span class="font-bold text-reactor-900 font-mono"><span id="sc-match">0</span> <span class="text-slate-400">/ 18</span></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600 font-medium">Knowledge Quiz</span>
+                        <span class="font-bold text-reactor-900 font-mono"><span id="sc-quiz">0</span> <span class="text-slate-400">/ 30</span></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600 font-medium">Bioreactor &amp; SCNT Lab</span>
+                        <span class="font-bold text-reactor-900 font-mono"><span id="sc-lab">0</span> <span class="text-slate-400">/ 10</span></span>
+                    </div>
+                    <div class="flex justify-between border-b border-sterile-200 pb-3">
+                        <span class="text-slate-600 font-medium">6-Mark Questions</span>
+                        <span class="font-bold text-reactor-900 font-mono"><span id="sc-long">0</span> <span class="text-slate-400">/ 36</span></span>
+                    </div>
+                </div>
+
+                <!-- Action Plan Breakdown -->
+                <div class="pt-3 border-b border-sterile-200 pb-3">
+                    <div class="flex justify-between items-center text-sm mb-2">
+                        <span class="text-culture-800 font-bold">What to Do Next:</span>
+                        <span class="font-bold text-culture-700 bg-culture-50 px-2.5 py-0.5 rounded-md text-xs border border-culture-200">+<span id="sc-bonus">0</span> / 6 Bonus</span>
+                    </div>
+                    <div id="sc-action-list" class="text-xs text-slate-600 space-y-1 bg-white p-2.5 rounded-xl border border-sterile-200 max-h-28 overflow-y-auto"></div>
+                </div>
+
+                <div class="flex justify-between pt-4 items-center">
+                    <span class="font-display font-bold text-reactor-900 uppercase text-base">Total Score:</span>
+                    <div class="text-right">
+                        <div class="font-black text-culture-600 text-3xl leading-none font-mono"><span id="sc-total">0</span> <span class="text-lg text-slate-400">/ 100</span></div>
+                        <div class="text-xs font-bold text-broth-700 uppercase tracking-wider mt-1"><span id="sc-percent">0</span>% Mastery</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-500 font-medium">
+                <p class="font-bold text-reactor-900 mb-1">Screenshot this report for Mr Reeve.</p>
+                <p id="sc-timestamp"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: BATCH VS CONTINUOUS FERMENTATION -->
+    <div id="modal-fermenter" class="fixed inset-0 bg-reactor-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-6 rounded-2xl max-w-2xl w-full shadow-2xl relative border-t-8 border-culture-600 max-h-[90vh] overflow-y-auto animate-slide-in">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-display text-2xl font-bold text-reactor-900 flex items-center gap-2"><i class="ph-fill ph-factory text-culture-600"></i> Batch vs Continuous Culture in Bioreactors</h2>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-crimson-600"><i class="ph-bold ph-x text-2xl"></i></button>
+            </div>
+            <div class="text-sm text-slate-800 bg-sterile-50 p-5 rounded-xl border border-sterile-200 space-y-3">
+                <p><strong class="text-culture-800">Batch Fermentation (e.g., Penicillin by <em>Penicillium</em>):</strong> Fixed starter volume of sterile broth is inoculated and sealed. Microbes progress through lag, log, and stationary phases; product is harvested at the end, and the vessel is emptied and steam-sterilised. Ideal for <strong>secondary metabolites</strong> (made under nutrient stress in stationary phase); less total loss if one batch gets contaminated; slower overall yield due to downtime.</p>
+                <p><strong class="text-culture-800">Continuous Fermentation (e.g., Mycoprotein / Quorn by <em>Fusarium venenatum</em> or GM Insulin):</strong> Sterile nutrients are continuously added while spent broth, waste, and product are continuously removed, keeping microbes locked in the rapid <strong>exponential (log) phase</strong>. Ideal for <strong>primary metabolites</strong> (made during active growth); higher yield per day with no downtime, but harder to maintain sterility and contamination ruins huge volumes.</p>
+                <p><strong class="text-culture-800">Essential Bioreactor Controls:</strong> Steam sterilisation (asepsis prevents rival microbes competing for nutrients or making toxins), cooling jacket (prevents enzyme denaturation from metabolic heat), impeller (distributes heat, nutrients &amp; O₂), sparger (aerobic O₂), pH/O₂ probes, and anti-foaming agents.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: IMMOBILISED ENZYMES -->
+    <div id="modal-enzymes" class="fixed inset-0 bg-reactor-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-6 rounded-2xl max-w-2xl w-full shadow-2xl relative border-t-8 border-broth-600 max-h-[90vh] overflow-y-auto animate-slide-in">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-display text-2xl font-bold text-reactor-900 flex items-center gap-2"><i class="ph-fill ph-circles-three-plus text-broth-600"></i> Immobilised Enzymes: 4 Methods &amp; Examples</h2>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-crimson-600"><i class="ph-bold ph-x text-2xl"></i></button>
+            </div>
+            <div class="text-sm text-slate-800 bg-sterile-50 p-5 rounded-xl border border-sterile-200 space-y-3">
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>1. Adsorption:</strong> Weak hydrophobic/ionic bonds attach enzymes to porous clay, glass beads, or resin. <em>Pro:</em> Active sites mostly open, high reaction rate. <em>Con:</em> Enzymes can detach (desorb) into product.</li>
+                    <li><strong>2. Covalent Bonding:</strong> Strong covalent cross-links attach enzymes to clay/cellulose supports. <em>Pro:</em> Very little leakage. <em>Con:</em> Expensive; bonding may distort some active sites.</li>
+                    <li><strong>3. Entrapment:</strong> Enzymes trapped inside a permeable gel matrix (e.g., calcium alginate beads) or cellulose fibres. <em>Pro:</em> Active sites untouched. <em>Con:</em> Slow diffusion of substrates/products limits rate to small molecules.</li>
+                    <li><strong>4. Membrane Separation:</strong> Enzymes held behind a partially permeable membrane allowing only small substrates/products across. <em>Pro:</em> Enzymes fully unmodified. <em>Con:</em> Slow diffusion limits reaction rate.</li>
+                </ul>
+                <hr class="border-sterile-200">
+                <p><strong class="text-broth-800">5 OCR A Commercial Examples:</strong> <strong>Glucose isomerase</strong> (glucose → sweeter fructose for diet foods), <strong>Penicillin acylase</strong> (produces semi-synthetic penicillins overcoming resistance), <strong>Lactase</strong> (hydrolyses lactose → glucose + galactose for lactose-free milk), <strong>Aminoacylase</strong> (produces pure L-amino acids), and <strong>Glucoamylase</strong> (dextrins → glucose).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: PAG 7 SERIAL DILUTION & GROWTH MATHS -->
+    <div id="modal-pag7" class="fixed inset-0 bg-reactor-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-6 rounded-2xl max-w-2xl w-full shadow-2xl relative border-t-8 border-reactor-900 max-h-[90vh] overflow-y-auto animate-slide-in">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-display text-2xl font-bold text-reactor-900 flex items-center gap-2"><i class="ph-fill ph-petri-dish text-reactor-900"></i> PAG 7: Serial Dilution, Viable Counts &amp; 2ⁿ Maths</h2>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-crimson-600"><i class="ph-bold ph-x text-2xl"></i></button>
+            </div>
+            <div class="text-sm text-slate-800 bg-sterile-50 p-5 rounded-xl border border-sterile-200 space-y-3">
+                <div class="bg-white p-3 rounded-xl border border-sterile-300 font-mono text-center text-xs sm:text-sm font-bold text-reactor-900">
+                    N = N₀ &times; 2ⁿ &nbsp;|&nbsp; CFU cm⁻³ = (Colonies &times; Dilution Factor) &divide; Volume Plated (cm³)
+                </div>
+                <p><strong class="text-reactor-900">Serial Dilution Purpose:</strong> Undiluted broth produces a confluent bacterial lawn (too many to count). Performing tenfold serial dilutions (e.g., 1 cm³ broth + 9 cm³ sterile water repeatedly to 10⁻⁴ or 10⁻⁵) yields an agar plate with 30–300 discrete, countable colonies — assuming each colony grew from one living cell (<strong>viable count</strong>).</p>
+                <p><strong class="text-reactor-900">Worked Example:</strong> Plating 0.1 cm³ of a 10⁻⁴ dilution gives 42 colonies. Original concentration = (42 &times; 10⁴) &divide; 0.1 = <strong>4.2 &times; 10⁶ CFU cm⁻³</strong>.</p>
+                <p><strong class="text-reactor-900">Total vs Viable Count:</strong> A colorimeter measuring turbidity (optical density) or a haemocytometer gives a <strong>total count</strong> (both living AND dead cells), whereas agar dilution plating gives a <strong>viable count</strong> (living cells only).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MR REEVE'S HONESTY CHECK MODAL (Triggered when awarding 5 or 6 marks — clean, no unidirectional comment) -->
+    <div id="honesty-modal" class="fixed inset-0 bg-reactor-950/85 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-7 sm:p-8 rounded-2xl max-w-md w-full shadow-2xl relative border-t-8 border-culture-500 animate-slide-in text-center">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-culture-50 text-culture-700 border border-culture-200 mb-3">
+                <i class="ph-fill ph-scales text-4xl"></i>
+            </div>
+            <h2 class="font-display text-2xl font-extrabold text-reactor-900 mb-3">Honesty Check!</h2>
+            <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed bg-sterile-50 p-4 rounded-xl border border-sterile-200 mb-6">
+                "Are you being honest there? Re-read your answer with the mark scheme next to it. Check your terminology and order is correct. Don’t be over generous!"
+                <span class="block text-culture-700 font-bold mt-2 text-xs uppercase tracking-wider">— Mr Reeve</span>
+            </p>
+            <div class="flex flex-col gap-2.5">
+                <button onclick="confirmHonestyScore()" class="w-full py-3 bg-culture-600 hover:bg-culture-700 text-white rounded-xl transition-colors font-bold shadow-md text-sm sm:text-base">
+                    Yes, I checked — Award <span id="honesty-marks-label">5</span> Marks
+                </button>
+                <button onclick="closeModals()" class="w-full py-2.5 bg-sterile-100 hover:bg-sterile-200 text-reactor-900 rounded-xl transition-colors font-bold text-sm">
+                    Let me re-read &amp; check again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HIGH SCORE CELEBRATION MODAL (Triggered when final total > 75) -->
+    <div id="high-score-modal" class="fixed inset-0 bg-reactor-950/90 z-[70] hidden items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-white p-7 sm:p-8 rounded-3xl max-w-md w-full shadow-[0_0_55px_rgba(20,184,166,0.35)] relative border-4 border-culture-500 animate-slide-in text-center">
+            <div class="animate-flask-glow inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-culture-50 text-culture-600 border-2 border-culture-300 mb-3">
+                <i class="ph-fill ph-trophy text-4xl"></i>
+            </div>
+            <div class="inline-block bg-broth-50 text-broth-800 border border-broth-200 font-mono font-extrabold text-xs uppercase tracking-widest px-3.5 py-1 rounded-full mb-3">
+                Final Score: <span id="high-score-val">0</span> / 100
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-reactor-900 mb-3">Outstanding Effort!</h2>
+            <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed bg-sterile-50 p-4 rounded-2xl border border-sterile-200 mb-6">
+                "Wow, that’s a great score! Mr Reeve is proud of you. If you think this app helped you, why not drop him an email to say what you liked or how it could be improved… you know you want to!"
+            </p>
+            <button onclick="closeHighScoreModal()" class="w-full py-3.5 bg-gradient-to-r from-culture-600 to-broth-600 hover:from-culture-700 hover:to-broth-700 text-white rounded-xl transition-all font-bold shadow-md text-sm sm:text-base flex items-center justify-center gap-2">
+                <i class="ph-bold ph-arrow-left"></i> Back to My Score Card
+            </button>
+        </div>
+    </div>
+
+    <!-- APP LOGIC -->
+    <script>
+        // =========================================================================
+        // OCR A-LEVEL BIOLOGY CHAPTER 22 (MODULE 6.2.1) DATA BANK
+        // =========================================================================
+        const DATA = {
+            // 18 Exact OCR A Key Terms & Definitions (3 rounds of 6)
+            match: [
+                { q: "Clone", a: "Genes, cells, or whole organisms that are genetically identical to one another and to their single parent." },
+                { q: "Vegetative propagation", a: "Natural asexual reproduction in plants forming clones via runners, rhizomes, tubers, bulbs, or root suckers." },
+                { q: "Explant", a: "A small sterilised tissue sample cut from a plant meristem to initiate micropropagation tissue culture." },
+                { q: "Callus", a: "A mass of undifferentiated, totipotent plant cells formed by mitosis on sterile hormone-rich agar." },
+                { q: "Micropropagation", a: "Large-scale artificial plant cloning by culturing explants on sterile nutrient agar with auxins and cytokinins." },
+                { q: "Embryo twinning", a: "Artificial animal cloning where an early totipotent embryo is split into separate cells implanted into surrogates." },
+                { q: "Somatic Cell Nuclear Transfer", a: "Inserting a diploid somatic donor nucleus into an enucleated oocyte and electrofusing it to clone an adult animal." },
+                { q: "Enucleated egg cell", a: "An unfertilised mammalian oocyte whose original haploid nucleus has been microsurgically removed." },
+                { q: "Biotechnology", a: "The industrial use of living organisms, cells, or enzymes to manufacture useful foods, drugs, and chemicals." },
+                { q: "Bioremediation", a: "Using natural or genetically modified microorganisms to break down environmental pollutants such as oil spills." },
+                { q: "Aseptic technique", a: "Sterile laboratory procedures designed to prevent contamination of cultures by unwanted microorganisms." },
+                { q: "Primary metabolite", a: "A substance essential for normal microbial growth (e.g., ethanol, enzymes) produced during the log phase." },
+                { q: "Secondary metabolite", a: "A non-essential compound (e.g., penicillin antibiotic) synthesised under nutrient stress in the stationary phase." },
+                { q: "Batch culture", a: "Closed fermentation where microbes grow in a fixed nutrient volume until harvesting and vessel re-sterilisation." },
+                { q: "Continuous culture", a: "Open fermentation with constant nutrient inflow and product removal to hold microbes in the rapid log phase." },
+                { q: "Serial dilution", a: "Stepwise tenfold dilution of a microbial broth to yield countable isolated colonies on agar for viable counts." },
+                { q: "Immobilised enzyme", a: "An enzyme fixed to an inert insoluble support (or trapped in gel/membrane) so it can be reused without tainting product." },
+                { q: "Alginate entrapment", a: "Immobilising enzymes inside porous calcium alginate gel beads without chemically modifying their active sites." }
+            ],
+
+            // 30 High-Challenge OCR A MCQs — ALL 4 OPTIONS STRICTLY BALANCED IN LENGTH
+            quiz: [
+                {
+                    q: "How does the English elm tree naturally clone itself in response to trunk damage or disease?",
+                    options: [
+                        "Produces basal root suckers that grow into genetically identical trees",
+                        "Releases wind-blown haploid spores that fuse inside damp woodland soil",
+                        "Grows fleshy underground stem tubers that detach every winter frost",
+                        "Splits its fertilised embryonic zygotes into eight identical saplings"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which pair of plants naturally reproduces by horizontal runners (stolons) and swollen underground stem tubers respectively?",
+                    options: [
+                        "Strawberry plants (runners) and potato plants (stem tubers)",
+                        "Potato plants (runners) and strawberry plants (stem tubers)",
+                        "English elms (runners) and daffodil bulbs (stem tubers)",
+                        "Onion plants (runners) and ginger rhizomes (stem tubers)"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why did Dutch elm disease wipe out millions of English elm trees across Britain so rapidly?",
+                    options: [
+                        "Clonal uniformity meant zero genetic resistance alleles existed in stands",
+                        "Root suckers could not photosynthesise without synthetic auxin powders",
+                        "Elms reproduced only by meiosis and mutated too quickly to survive fungi",
+                        "Fungal spores blocked stomatal guard cells exclusively in mature trunks"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "When taking an artificial plant cutting, why is the stem cut at an angle below a node and dipped into rooting powder?",
+                    options: [
+                        "Increases water uptake area while synthetic auxin stimulates new roots",
+                        "Prevents xylem vessels closing while gibberellin triggers early flowers",
+                        "Sterilises the vascular cambium while ethene accelerates leaf abscission",
+                        "Blocks phloem translocation while ABA seals the stem with thick suberin"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why must explants cut for plant micropropagation (tissue culture) be thoroughly surface-sterilised with dilute bleach or ethanol?",
+                    options: [
+                        "Prevents fast-growing bacteria and fungi contaminating nutrient agar",
+                        "Dissolves the cellulose cell walls so diploid nuclei fuse immediately",
+                        "Inhibits mitotic spindle formation so the callus stays single-celled",
+                        "Removes chlorophyll pigments so plantlets grow rapidly in complete dark"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "During micropropagation, how do technicians induce an undifferentiated plant callus to develop roots and shoots?",
+                    options: [
+                        "Subculture pieces onto fresh agar with specific auxin-to-cytokinin ratios",
+                        "Expose the callus to a brief high-voltage electrofusion pulse in saline",
+                        "Coat the callus in calcium alginate beads and bubble pure nitrogen gas",
+                        "Heat the petri dish to 95°C to break hydrogen bonds in cellulose walls"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "What is a major commercial ADVANTAGE of plant micropropagation over traditional stem cuttings?",
+                    options: [
+                        "Produces thousands of disease-free identical plants rapidly year-round",
+                        "Increases genetic variation so every cloned crop resists novel blights",
+                        "Eliminates the need for sterile lab conditions or trained technicians",
+                        "Costs far less per cutting than planting ordinary farm seeds outdoors"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How does artificial animal cloning by EMBRYO TWINNING work?",
+                    options: [
+                        "Early totipotent embryo is split into separate cells implanted in surrogates",
+                        "Adult udder nucleus is injected into an enucleated oocyte via electrofusion",
+                        "Mature skeletal muscle cells are cultured on auxin-rich agar into a callus",
+                        "Sperm cells are duplicated using Taq DNA polymerase before in vitro fusion"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why can embryo twinning NOT clone a specific prized adult animal whose adult traits (like high milk yield) are already proven?",
+                    options: [
+                        "Embryo cells come from sexual fertilisation so adult phenotype is unknown",
+                        "Early embryonic blastomeres are haploid and lack half the adult genome",
+                        "Surrogate mothers replace the embryo's nuclear DNA during early pregnancy",
+                        "Splitting an embryo destroys all mitochondrial genes needed for lactation"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In Somatic Cell Nuclear Transfer (SCNT, e.g., Dolly the sheep), which sheep does the cloned offspring match genetically in its NUCLEAR DNA?",
+                    options: [
+                        "The adult sheep that donated the diploid somatic (udder) cell nucleus",
+                        "The donor sheep that supplied the enucleated unfertilised egg cell",
+                        "The surrogate ewe whose uterus carried the implanted embryo to term",
+                        "An equal 50:50 hybrid mix of the egg donor and the surrogate mother"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why is a cloned mammal produced by SCNT NOT 100% genetically identical to the somatic nucleus donor?",
+                    options: [
+                        "Mitochondrial DNA comes from the enucleated egg cell's cytoplasm",
+                        "Surrogate blood transfers chromosomes across the placental barrier",
+                        "Electrofusion randomly deletes half of the somatic donor's autosomes",
+                        "Meiosis occurs inside the enucleated oocyte immediately after fusion"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "What are two key disadvantages or ethical concerns of SCNT animal cloning?",
+                    options: [
+                        "Very low success rate, premature ageing/defects, and low genetic diversity",
+                        "Excessive genetic variation, zero surrogate pregnancies, and tiny offspring",
+                        "Cloned mammals are always sterile and lack functional endocrine pancreases",
+                        "SCNT requires human embryonic stem cells and works only in bony fish"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why are microorganisms (bacteria and fungi) so widely favoured in industrial biotechnology?",
+                    options: [
+                        "Rapid growth on cheap waste substrates at low temperatures and pressures",
+                        "Slow generation times requiring expensive sterile mammalian blood serum",
+                        "Strict requirement for high pressure above 200 atm and temperatures over 90°C",
+                        "Complete immunity to contamination even inside unsterilised open vats"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which fungus is grown in continuous airlift fermenters to produce protein-rich mycoprotein (Quorn)?",
+                    options: [
+                        "Fusarium venenatum",
+                        "Penicillium chrysogenum",
+                        "Lactobacillus bulgaricus",
+                        "Saccharomyces cerevisiae"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How do microorganisms contribute to traditional yoghurt and cheese manufacture?",
+                    options: [
+                        "Lactobacillus ferments lactose to lactic acid, lowering pH to clot milk",
+                        "Saccharomyces ferments lactose to ethanol, dissolving milk casein curds",
+                        "Fusarium secretes penicillin acylase to hydrolyse butterfat into glucose",
+                        "Pseudomonas oxidises milk nitrates to nitrite gas for creamy texture"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "What is the role of BIOREMEDIATION using bacteria such as Pseudomonas?",
+                    options: [
+                        "Using microbes to digest toxic environmental pollutants like oil spills",
+                        "Using immobilised lactase columns to produce sweet lactose-free yoghurt",
+                        "Using stem cuttings to replant clear-felled ancient deciduous woodlands",
+                        "Using somatic nuclear transfer to resurrect extinct endangered mammals"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "During which phase of a closed bacterial growth curve are SECONDARY METABOLITES (such as penicillin) primarily produced?",
+                    options: [
+                        "Stationary phase (under nutrient stress)",
+                        "Lag phase (during initial acclimatisation)",
+                        "Early log phase (during peak mitosis)",
+                        "Late death phase (after all cells lyse)"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why is penicillin produced industrially by BATCH fermentation rather than continuous fermentation?",
+                    options: [
+                        "Penicillin is a secondary metabolite made only when nutrients become limiting",
+                        "Penicillium fungi die immediately if sterile oxygen is bubbled through broth",
+                        "Batch fermenters never need steam sterilisation between separate runs",
+                        "Continuous fermenters can only culture prokaryotic bacteria, never fungi"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "What is a major operational advantage of CONTINUOUS culture over batch culture for primary metabolites like mycoprotein?",
+                    options: [
+                        "Microbes stay in peak exponential growth continuously with no downtime",
+                        "If contamination enters the vessel, only a tiny volume of broth is lost",
+                        "Nutrient concentration drops to zero so secondary antibiotics accumulate",
+                        "No pH probes, temperature jackets, or aseptic air filters are needed"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why must industrial bioreactors be fitted with a cold water cooling jacket rather than only a heater?",
+                    options: [
+                        "Microbial respiration releases heat that could denature enzymes if uncooled",
+                        "Freezing the broth to 0°C accelerates binary fission during log phase",
+                        "Cold water dissolves extra carbon dioxide to make broth strongly acidic",
+                        "Impeller paddles melt rapidly unless submerged inside ice-cold ethanol"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "What is the dual purpose of the rotating impeller (stirrer) inside an aerobic bioreactor?",
+                    options: [
+                        "Mixes nutrients, distributes heat evenly, and keeps microbes/O₂ suspended",
+                        "Chops bacterial cell walls open to release intracellular DNA directly",
+                        "Pumps sterile air out through the exhaust vent to maintain a vacuum",
+                        "Generates static electricity to trigger electrofusion of fungal hyphae"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why is it critical to maintain strict ASEPSIS in both lab agar plates and industrial bioreactors?",
+                    options: [
+                        "Contaminants compete for nutrients, reduce yield, and may produce toxins",
+                        "Foreign microbes double the rate of penicillin synthesis inside fermenters",
+                        "Aseptic flames supply essential nitrogen gas to growing fungal cultures",
+                        "Contaminants convert secondary metabolites directly into pure glucose"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In PAG 7, a student spreads 0.1 cm³ of a 10⁻⁴ serial dilution onto nutrient agar and counts 65 discrete colonies. What is the original viable bacterial concentration?",
+                    options: [
+                        "6.5 × 10⁶ CFU cm⁻³",
+                        "6.5 × 10⁵ CFU cm⁻³",
+                        "6.5 × 10⁴ CFU cm⁻³",
+                        "6.5 × 10⁷ CFU cm⁻³"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why does measuring bacterial broth turbidity with a colorimeter overestimate the number of LIVING cells during the stationary and death phases?",
+                    options: [
+                        "Colorimetry measures total turbidity including both dead and living cells",
+                        "Living bacterial cells become completely transparent after binary fission",
+                        "Nutrient broth turns dark opaque purple whenever antibiotics are secreted",
+                        "Serial dilution kills 90% of healthy cells before plating onto agar"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "A bacterial culture starts with 200 cells and divides every 20 minutes during exponential growth. How many cells exist after 2 hours?",
+                    options: [
+                        "12,800 cells (200 × 2⁶)",
+                        "1,200 cells (200 × 6)",
+                        "6,400 cells (200 × 2⁵)",
+                        "25,600 cells (200 × 2⁷)"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which pair lists two major industrial ADVANTAGES of using immobilised enzymes instead of free enzymes in solution?",
+                    options: [
+                        "Enzymes are reused continuously and product stays pure without downstream separation",
+                        "Enzymes cost nothing to set up and react faster than free enzymes in every case",
+                        "Enzymes never denature at 100°C and require no substrate diffusion across gels",
+                        "Enzymes reproduce by binary fission inside columns and secrete fresh cofactors"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why do immobilised enzymes often tolerate slightly wider temperature and pH ranges than free enzymes?",
+                    options: [
+                        "Attachment to an inert support stabilises tertiary structure against unfolding",
+                        "Immobilisation replaces peptide bonds with heat-proof covalent carbon chains",
+                        "Alginate beads actively pump H⁺ ions out whenever external pH changes",
+                        "Immobilised enzymes lose their active sites and catalyse reactions thermally"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which disadvantage is specifically associated with immobilising enzymes by ADSORPTION onto clay or glass beads?",
+                    options: [
+                        "Weak bonds mean enzymes can detach (desorb) and contaminate the product",
+                        "Strong covalent cross-links permanently block 90% of enzyme active sites",
+                        "Substrates cannot diffuse through solid alginate beads into the gel core",
+                        "Enzymes must be discarded after a single batch because supports dissolve"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which disadvantage limits the reaction rate of enzymes immobilised by ENTRAPMENT in calcium alginate beads or behind a MEMBRANE?",
+                    options: [
+                        "Substrates and products must diffuse slowly through the gel or membrane",
+                        "Enzymes leak rapidly out of the beads into the flowing product stream",
+                        "Active sites are covalently cross-linked directly onto metal surfaces",
+                        "Alginate beads hydrolyse glucose immediately into insoluble cellulose"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which immobilised enzyme is used commercially to convert glucose syrup into sweeter fructose, and which produces lactose-free milk?",
+                    options: [
+                        "Glucose isomerase (fructose) and lactase (lactose-free milk)",
+                        "Penicillin acylase (fructose) and aminoacylase (lactose-free milk)",
+                        "Glucoamylase (fructose) and Taq polymerase (lactose-free milk)",
+                        "Lactase (fructose) and glucose isomerase (lactose-free milk)"
+                    ],
+                    ans: 0
+                }
+            ],
+
+            // 6 Classic OCR A 6-Mark Extended Response Questions
+            long: [
+                {
+                    q: "Describe the process of plant micropropagation (tissue culture) and evaluate its commercial advantages and disadvantages compared with sexual reproduction. (6 marks)",
+                    low: "Cut a small piece of a plant, clean it with bleach, and put it on sterile jelly with hormones so it grows into a lump of cells. Split the lump and add hormones to grow roots and shoots. It makes lots of identical plants fast, but one disease can kill them all.",
+                    med: "A small explant is cut from a plant meristem and surface-sterilised with dilute bleach/ethanol. It is placed on sterile nutrient agar containing auxins and cytokinins, dividing by mitosis to form an undifferentiated callus. Callus pieces are subcultured onto media with different hormone ratios to induce shoots and roots, then hardened off in compost. Advantages: rapid mass production of uniform, disease-free clones year-round; Disadvantages: expensive/labour-intensive, risk of contamination, and zero genetic variation makes crops vulnerable to disease.",
+                    high: "1. Explant & Sterilisation: cut a small tissue sample (explant) from a sterile apical/lateral meristem (often virus-free) and surface-sterilise using dilute sodium hypochlorite (bleach) or ethanol, rinsing in sterile water.\n2. Callus formation: transfer explant aseptically onto sterile nutrient agar containing mineral ions, sucrose, and plant growth regulators (auxins & cytokinins); totipotent cells divide by mitosis to form an undifferentiated mass called a callus.\n3. Subculturing & Differentiation: divide the callus and transfer pieces onto fresh media with adjusted auxin:cytokinin ratios to stimulate shoot differentiation, then root development, forming miniature plantlets.\n4. Acclimatisation: transfer plantlets into sterile soil/compost in humid greenhouses to harden off before planting out.\n5. Advantages: rapid mass production of thousands of identical elite crops/rare endangered plants all year round; produces pathogen-free stock and clones sterile/seedless varieties.\n6. Disadvantages: expensive facilities and skilled sterile technique required (fungal/bacterial contamination destroys entire batches); lack of genetic variation means all clones are equally susceptible to new pests, pathogens, or climate shifts."
+                },
+                {
+                    q: "Compare artificial animal cloning by embryo twinning and Somatic Cell Nuclear Transfer (SCNT), evaluating the benefits and ethical/scientific limitations of cloning mammals. (6 marks)",
+                    low: "Embryo twinning splits an early embryo into separate cells and puts them into surrogate mothers. SCNT puts an adult body cell nucleus into an empty egg cell, zaps it with electricity, and puts it into a surrogate. It makes prized farm animals, but success rates are low and clones can get sick early.",
+                    med: "In embryo twinning, an early totipotent embryo is split into single blastomeres, cultured in vitro, and implanted into surrogate mothers; all offspring are clones of each other, though adult traits are unknown. In SCNT (e.g., Dolly), a diploid somatic nucleus from a proven adult is electrofused with an enucleated oocyte to trigger mitosis, then implanted into a surrogate. Benefits include cloning high-yield/transgenic livestock ('pharming') and preserving endangered species; limitations include very low success rates, premature ageing/developmental defects, loss of genetic diversity, and animal welfare concerns.",
+                    high: "1. Embryo twinning: sperm fertilises an egg (in vivo or IVF) and the early totipotent embryo is split into separate cells; each divides by mitosis into an identical embryo implanted into surrogate mothers (cannot guarantee proven adult phenotype).\n2. SCNT — Preparation: remove the haploid nucleus from an unfertilised donor oocyte (enucleation) and extract a diploid somatic cell/nucleus (e.g., mammary cell) from the chosen adult animal.\n3. SCNT — Electrofusion & Implantation: fuse the somatic cell/nucleus with the enucleated oocyte using an electric pulse (electrofusion), which also stimulates mitosis to form an embryo for implantation into a surrogate uterus.\n4. Note on identity: nuclear DNA matches the adult somatic donor, while mitochondrial DNA derives from the enucleated egg cell.\n5. Scientific & Commercial benefits: guarantees exact replication of proven high-yield/disease-resistant livestock or GM animals secreting therapeutic drugs in milk ('pharming'), and may aid conservation of rare breeds or therapeutic stem cells.\n6. Limitations & Ethics: extremely low live-birth efficiency, high miscarriage/developmental abnormalities, shortened telomeres/premature ageing, animal suffering in donors/surrogates, and reduced herd genetic biodiversity."
+                },
+                {
+                    q: "Compare batch fermentation and continuous fermentation in industrial bioreactors, explaining how key abiotic conditions are controlled to maximise product yield. (6 marks)",
+                    low: "Batch culture puts everything in at the start and empties it at the end, like for penicillin. Continuous culture keeps adding food and taking product out, like for Quorn. Fermenters use cooling jackets, stirrers, air bubbles, and pH sensors to keep microbes happy.",
+                    med: "Batch culture seals a fixed nutrient volume and harvests at the end (ideal for secondary metabolites like penicillin made in stationary phase; lower risk if contaminated, but downtime lowers productivity). Continuous culture adds sterile nutrients and removes product constantly to maintain exponential log growth (ideal for primary metabolites like mycoprotein; higher yield, but harder to maintain sterility). Bioreactors control temperature (cooling jacket), pH (probes + acid/alkali), oxygen (sparger), mixing (impeller), and asepsis (steam sterilisation).",
+                    high: "1. Batch culture: closed system starting with fixed sterile nutrients; microbes pass through lag, log, and stationary phases before harvesting and re-sterilisation. Essential for secondary metabolites (e.g., penicillin) produced under nutrient stress in the stationary phase.\n2. Batch evaluation: easier to maintain asepsis and less material lost if contaminated, but regular cleaning downtime lowers overall output.\n3. Continuous culture: open system continuously adding sterile nutrients while removing waste/product, maintaining microbes indefinitely in the rapid exponential (log) phase. Ideal for primary metabolites (e.g., mycoprotein/Quorn, enzymes).\n4. Continuous evaluation: higher continuous yield and smaller vessels, but difficult to keep sterile and contamination ruins huge volumes.\n5. Temperature & pH control: water cooling jacket removes excess respiratory heat (preventing enzyme denaturation); pH probes automatically add sterile acid/alkali buffers to maintain optimum enzyme pH.\n6. Oxygenation, Mixing & Asepsis: sterile air sparger supplies O₂ for aerobic respiration; rotating impeller distributes heat, nutrients, and O₂ evenly; steam-sterilised vessels, air filters, and anti-foaming agents prevent competing/toxic contamination."
+                },
+                {
+                    q: "Describe the four main methods of immobilising enzymes, and evaluate the advantages and disadvantages of using immobilised enzymes over free enzymes in industry. (6 marks)",
+                    low: "Enzymes can be stuck onto beads, covalently bonded, trapped in jelly beads, or kept behind a membrane. Immobilised enzymes are good because you can reuse them, the product has no enzyme in it, and they handle heat better, though they can be expensive to set up and react slower.",
+                    med: "The four methods are: (1) Adsorption onto clay/resin via weak bonds (open active sites, but enzymes may desorb); (2) Covalent bonding to supports (minimal leakage, but costly and may alter active sites); (3) Entrapment inside calcium alginate beads/cellulose (active sites unmodified, but diffusion limits rate); (4) Membrane separation (unmodified enzymes, slow diffusion). Advantages: continuous reuse, enzyme-free pure product (lower downstream purification costs), and increased thermal/pH stability. Disadvantages: high setup cost, diffusion limitations, and potential active site distortion.",
+                    high: "1. Adsorption: enzymes attach to inert porous supports (clay, glass, resin) via weak hydrophobic/ionic bonds — active sites remain accessible (high rate), but enzymes can detach (desorb) into product.\n2. Covalent bonding: enzymes covalently cross-linked to insoluble supports (clay/cellulose) — very little leakage, but expensive and chemical bonding may distort some active sites.\n3. Entrapment: enzymes physically trapped inside a porous gel matrix (calcium alginate beads) or cellulose fibres — active sites stay unmodified, but slow diffusion limits use to small substrates.\n4. Membrane separation: enzymes retained behind a partially permeable membrane while small substrates/products diffuse across — unmodified enzymes, but diffusion limits reaction rate.\n5. Industrial Advantages: enzymes are easily recovered and reused continuously; product leaves enzyme-free (slashing downstream purification costs); structural support stabilises tertiary structure across wider temperature and pH ranges.\n6. Industrial Disadvantages: higher initial capital/immobilisation cost; lower reaction velocity than free enzymes due to diffusion barriers or altered active sites; contamination inside a column requires costly shutdown."
+                },
+                {
+                    q: "Describe how to carry out a serial dilution and spread-plate technique (PAG 7) using aseptic technique to determine the viable bacterial count of a liquid broth culture. (6 marks)",
+                    low: "Work near a Bunsen flame and wipe the bench with disinfectant. Take 1 ml of bacteria and mix with 9 ml of sterile water several times to dilute it. Spread a small drop on agar plates, incubate upside down at 25°C, count colonies, and multiply by the dilution factor.",
+                    med: "Swab the bench with disinfectant and work near a blue Bunsen flame (upward convection current prevents contamination). Transfer 1 cm³ of broth into 9 cm³ sterile water (10⁻¹), mix thoroughly, and repeat sequentially (10⁻² to 10⁻⁵) using sterile pipettes. Spread 0.1 cm³ from each dilution evenly onto sterile nutrient agar using a flamed spreader. Tape lid with 2–4 small strips, incubate inverted at 25°C for 24–48 h, select a plate with 30–300 discrete colonies, and calculate CFU cm⁻³ = (colonies × dilution factor) ÷ 0.1.",
+                    high: "1. Aseptic preparation: disinfect bench surface, wash hands, work near a lit Bunsen burner (blue flame creates upward convection current preventing airborne spores settling), and flame bottle necks before/after opening.\n2. Serial dilution: use a sterile pipette to transfer 1 cm³ of undiluted broth into 9 cm³ of sterile distilled water/saline (10⁻¹ dilution) and mix thoroughly; repeat stepwise with fresh sterile pipettes to produce 10⁻², 10⁻³, 10⁻⁴, and 10⁻⁵ dilutions.\n3. Inoculation & Spreading: transfer a known volume (e.g., 0.1 cm³) of each dilution onto separate sterile nutrient agar plates (lifting lid at 45° briefly) and spread evenly across the surface using a sterile/flamed glass spreader.\n4. Incubation precautions: secure lids with 2–4 small tape strips (never seal fully around, ensuring aerobic conditions to prevent pathogenic anaerobes) and incubate inverted (stops condensation dripping) at 25°C (prevents human pathogen growth at 37°C) for 24–48 hours.\n5. Plate selection: choose a dilution plate displaying 30–300 distinct, countable colonies (too many merges into a lawn; too few increases sampling error), assuming each colony arose from one viable cell.\n6. Viable count calculation: multiply colony count by the dilution factor and divide by volume plated (e.g., 0.1 cm³) to obtain CFU cm⁻³, repeating across replicate plates for a reliable mean."
+                },
+                {
+                    q: "Explain why microorganisms are widely used in biotechnology, giving FOUR specific named examples of products manufactured using microbes or immobilised enzymes. (6 marks)",
+                    low: "Microbes grow really fast on cheap waste food and work at low temperatures, which saves money and energy. Examples are yeast for bread and beer, bacteria for yoghurt, fungi for Quorn, and lactase enzyme for lactose-free milk.",
+                    med: "Microorganisms reproduce rapidly, grow on cheap waste substrates (e.g., molasses), operate at low temperatures and atmospheric pressure (saving energy), produce pure stereospecific products, and can be genetically engineered easily. Examples: (1) Fusarium venenatum produces mycoprotein (Quorn); (2) Penicillium chrysogenum produces penicillin antibiotic; (3) GM E. coli produces human insulin; (4) Immobilised lactase hydrolyses lactose in milk for lactose-intolerant consumers (or glucose isomerase producing fructose).",
+                    high: "1. Economic & Growth advantages: microorganisms have short generation times (rapid exponential yield), can be cultured anywhere regardless of climate/land area, and utilise cheap industrial waste substrates (e.g., whey, molasses).\n2. Energy & Purity advantages: microbial enzymes operate at mild temperatures (25–40°C) and normal atmospheric pressure (far lower energy costs than chemical synthesis), yield pure specific products, and microbes are easily genetically modified.\n3. Example 1 — Mycoprotein (Quorn): the fungus Fusarium venenatum grown in continuous culture on glucose syrup produces low-fat, high-protein vegetarian meat substitute.\n4. Example 2 — Antibiotics / Medicine: the fungus Penicillium chrysogenum produces penicillin (secondary metabolite in batch culture), while GM bacteria produce sequence-identical human insulin.\n5. Example 3 — Immobilised Enzymes: immobilised lactase hydrolyses milk lactose into glucose and galactose (lactose-free milk); immobilised glucose isomerase converts glucose into sweeter fructose; penicillin acylase produces semi-synthetic penicillins.\n6. Example 4 — Food & Bioremediation: Lactobacillus ferments milk into yoghurt/cheese, Saccharomyces yeast ferments sugars in baking/brewing, and natural/GM Pseudomonas bacteria clean up marine oil spills (bioremediation)."
+                }
+            ],
+
+            // Fallback Process Sorter Data (2 stages x 5 steps = 10 marks)
+            sorterStages: [
+                {
+                    steps: [
+                        { id: 1, text: "Cut a small tissue sample (explant) from a plant apical or lateral meristem." },
+                        { id: 2, text: "Surface-sterilise the explant in dilute bleach/ethanol and rinse thoroughly in sterile water." },
+                        { id: 3, text: "Place the explant onto sterile nutrient agar containing auxins and cytokinins to form a callus." },
+                        { id: 4, text: "Subculture pieces of undifferentiated callus onto fresh hormone-balanced agar to induce shoots and roots." },
+                        { id: 5, text: "Transfer rooted plantlets into sterile compost in humid greenhouses to acclimatise before planting out." }
+                    ]
+                },
+                {
+                    steps: [
+                        { id: 1, text: "Extract a diploid somatic cell (e.g., mammary udder cell) from the chosen adult donor mammal." },
+                        { id: 2, text: "Collect an unfertilised egg cell (oocyte) from a second donor and remove its haploid nucleus (enucleation)." },
+                        { id: 3, text: "Place the somatic donor cell/nucleus with the enucleated oocyte and apply an electric pulse (electrofusion)." },
+                        { id: 4, text: "Culture the fused diploid cell in vitro so it divides by mitosis into an early embryo." },
+                        { id: 5, text: "Implant the cloned embryo into the uterus of a surrogate mother to develop and be born." }
+                    ]
+                }
+            ]
+        };
+
+        // =========================================================================
+        // APPLICATION STATE
+        // =========================================================================
+        let state = {
+            match: { q: null, a: null, solved: [], batch: 0, qs: [], as: [] },
+            quiz: { queue: [], retry: [], current: null, correct: 0, isRetryRound: false },
+            long: { scores: {}, current: 0, answers: {}, pendingHonesty: null },
+            lab: {
+                mode: 'diagram', // 'diagram' or 'sorter'
+                activeChipId: null,
+                activeChipEl: null,
+                svgScore: 0,
+                sorterStages: [
+                    { order: [], locked: [false, false, false, false, false], score: 0 },
+                    { order: [], locked: [false, false, false, false, false], score: 0 }
+                ],
+                selectedSwap: null
+            },
+            streak: 0
+        };
+
+        let actionState = {
+            pastPapers: false,
+            rewatchPAGs: false,
+            flashcards: false,
+            glossary: false,
+            copyWork: false,
+            seeTeacher: false,
+            none: false,
+            flashcardTopic: "",
+            glossaryWords: "",
+            copyWho: "",
+            copyDate: "",
+            teacherDate: "",
+            submitted: false
+        };
+
+        // =========================================================================
+        // INITIALISATION & NAVIGATION
+        // =========================================================================
+        function enterApp() {
+            const splash = document.getElementById('splash-screen');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.classList.add('hidden');
+                document.getElementById('app-header').classList.remove('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+                document.getElementById('main-body').classList.remove('overflow-hidden');
+                initApp();
+            }, 650);
+        }
+
+        function initApp() {
+            // 1. Setup Mix & Match
+            const mData = [...DATA.match].sort(() => Math.random() - 0.5);
+            state.match.qs = mData.map((m, i) => ({ t: m.q, id: i })).sort(() => Math.random() - 0.5);
+            state.match.as = mData.map((m, i) => ({ t: m.a, id: i })).sort(() => Math.random() - 0.5);
+            loadMatchBatch();
+
+            // 2. Setup Quiz (shuffled options + shuffled questions)
+            state.quiz.queue = DATA.quiz.map(q => {
+                const ansText = q.options[q.ans];
+                const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+                return { ...q, options: shuffled, ans: shuffled.indexOf(ansText) };
+            }).sort(() => Math.random() - 0.5);
+            nextQuiz();
+
+            // 3. Setup 6-Mark Questions
+            renderLong();
+
+            // 4. Setup Fallback Sorter
+            [0, 1].forEach(stageIdx => {
+                let items = [...DATA.sorterStages[stageIdx].steps];
+                do {
+                    items.sort(() => Math.random() - 0.5);
+                } while (items.every((item, idx) => item.id === idx + 1));
+                state.lab.sorterStages[stageIdx].order = items;
+                renderSorterStage(stageIdx);
+            });
+        }
+
+        function switchTab(id) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            document.getElementById(`nav-${id}`).classList.add('active');
+            document.getElementById(`tab-${id}`).classList.add('active');
+
+            if (id === 'dash') updateDashboard();
+        }
+
+        function updateStreak(isCorrect) {
+            const icon = document.getElementById('streak-icon');
+            if (isCorrect) {
+                state.streak++;
+                icon.classList.remove('animate-flask-glow', 'animate-shake', 'text-crimson-600');
+                icon.classList.add('text-culture-600');
+                void icon.offsetWidth;
+                icon.classList.add('animate-flask-glow');
+            } else {
+                state.streak = 0;
+                icon.classList.remove('animate-flask-glow', 'animate-shake', 'text-culture-600');
+                icon.classList.add('text-crimson-600');
+                void icon.offsetWidth;
+                icon.classList.add('animate-shake');
+            }
+            document.getElementById('streak-counter').innerText = state.streak;
+        }
+
+        // =========================================================================
+        // TAB 1: MIX & MATCH LOGIC
+        // =========================================================================
+        function loadMatchBatch() {
+            const qCol = document.getElementById('match-col-q');
+            const aCol = document.getElementById('match-col-a');
+            qCol.innerHTML = '';
+            aCol.innerHTML = '';
+
+            document.getElementById('match-round').innerText = state.match.batch + 1;
+
+            const start = state.match.batch * 6;
+            const end = start + 6;
+
+            const currentQs = state.match.qs.filter(item => item.id >= start && item.id < end);
+            const currentAs = state.match.as.filter(item => item.id >= start && item.id < end);
+
+            currentQs.forEach(item => {
+                if (state.match.solved.includes(item.id)) return;
+                const btn = document.createElement('button');
+                btn.className = "match-q w-full text-left p-4 rounded-xl shadow-sm border-2 border-sterile-200 bg-white font-semibold hover:border-culture-500 transition-all text-reactor-900 text-sm sm:text-base";
+                btn.innerText = item.t;
+                btn.dataset.id = item.id;
+                btn.onclick = () => handleMatch('q', item.id, btn);
+                qCol.appendChild(btn);
+            });
+
+            currentAs.forEach(item => {
+                if (state.match.solved.includes(item.id)) return;
+                const btn = document.createElement('button');
+                btn.className = "match-a w-full text-left p-4 rounded-xl shadow-sm border-2 border-sterile-200 bg-white font-medium hover:border-broth-600 transition-all text-slate-700 text-sm";
+                btn.innerText = item.t;
+                btn.dataset.id = item.id;
+                btn.onclick = () => handleMatch('a', item.id, btn);
+                aCol.appendChild(btn);
+            });
+        }
+
+        function handleMatch(type, id, btn) {
+            if (state.match.solved.includes(id)) return;
+
+            document.querySelectorAll(`.match-${type}`).forEach(b => {
+                if (!state.match.solved.includes(parseInt(b.dataset.id))) {
+                    b.classList.remove('border-culture-600', 'bg-culture-50', 'border-broth-600', 'bg-broth-50');
+                }
+            });
+
+            if (type === 'q') {
+                state.match.q = state.match.q === id ? null : id;
+                if (state.match.q !== null) btn.classList.add('border-culture-600', 'bg-culture-50');
+            } else {
+                state.match.a = state.match.a === id ? null : id;
+                if (state.match.a !== null) btn.classList.add('border-broth-600', 'bg-broth-50');
+            }
+
+            if (state.match.q !== null && state.match.a !== null) {
+                const qb = document.querySelector(`.match-q[data-id="${state.match.q}"]`);
+                const ab = document.querySelector(`.match-a[data-id="${state.match.a}"]`);
+
+                if (state.match.q === state.match.a) {
+                    state.match.solved.push(state.match.q);
+                    qb.classList.add('hidden');
+                    ab.classList.add('hidden');
+                    updateStreak(true);
+
+                    const batchSolved = state.match.solved.filter(sid => sid >= state.match.batch * 6 && sid < (state.match.batch + 1) * 6).length;
+
+                    if (state.match.solved.length === 18) {
+                        document.getElementById('match-grid').classList.add('hidden');
+                        document.getElementById('match-complete').classList.remove('hidden');
+                    } else if (batchSolved === 6) {
+                        setTimeout(() => {
+                            state.match.batch++;
+                            loadMatchBatch();
+                        }, 400);
+                    }
+                } else {
+                    qb.classList.add('animate-shake', 'border-crimson-500', 'bg-red-50');
+                    ab.classList.add('animate-shake', 'border-crimson-500', 'bg-red-50');
+                    updateStreak(false);
+                    setTimeout(() => {
+                        qb.classList.remove('animate-shake', 'border-crimson-500', 'bg-red-50', 'border-culture-600', 'bg-culture-50');
+                        ab.classList.remove('animate-shake', 'border-crimson-500', 'bg-red-50', 'border-broth-600', 'bg-broth-50');
+                    }, 480);
+                }
+
+                state.match.q = null;
+                state.match.a = null;
+                document.getElementById('match-score').innerText = state.match.solved.length;
+            }
+        }
+
+        // =========================================================================
+        // TAB 2: KNOWLEDGE QUIZ LOGIC (30 Marks + Mastery Loop)
+        // =========================================================================
+        function nextQuiz() {
+            if (state.quiz.queue.length === 0) {
+                if (state.quiz.retry.length > 0) {
+                    state.quiz.queue = state.quiz.retry.sort(() => Math.random() - 0.5);
+                    state.quiz.retry = [];
+                    state.quiz.isRetryRound = true;
+                } else {
+                    document.getElementById('quiz-progress').innerText = "30 / 30";
+                    document.getElementById('quiz-container').classList.add('hidden');
+                    document.getElementById('quiz-complete').classList.remove('hidden');
+                    return;
+                }
+            }
+
+            state.quiz.current = state.quiz.queue.shift();
+            document.getElementById('quiz-progress').innerText = `${state.quiz.correct} / 30`;
+            document.getElementById('quiz-retry-badge').classList.toggle('hidden', !state.quiz.isRetryRound);
+            document.getElementById('quiz-question').innerText = state.quiz.current.q;
+
+            const opts = document.getElementById('quiz-options');
+            opts.innerHTML = '';
+            state.quiz.current.options.forEach((o, i) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-reactor-700 bg-reactor-800 hover:border-culture-400 hover:bg-reactor-700 transition-colors font-medium text-sm sm:text-base";
+                btn.innerText = o;
+                btn.onclick = () => handleQuiz(i);
+                opts.appendChild(btn);
+            });
+        }
+
+        function handleQuiz(selIdx) {
+            const isCorrect = selIdx === state.quiz.current.ans;
+            const allBtns = document.getElementById('quiz-options').children;
+
+            for (let i = 0; i < allBtns.length; i++) {
+                allBtns[i].className = "w-full text-left p-4 rounded-xl border border-reactor-800 bg-reactor-950 opacity-50 pointer-events-none text-sm sm:text-base";
+                if (i === selIdx) {
+                    if (isCorrect) {
+                        allBtns[i].className = "w-full text-left p-4 rounded-xl border-2 border-culture-400 bg-culture-500/20 text-culture-100 font-bold pointer-events-none shadow-[0_0_15px_rgba(20,184,166,0.35)] text-sm sm:text-base";
+                    } else {
+                        allBtns[i].className = "w-full text-left p-4 rounded-xl border-2 border-crimson-500 bg-crimson-600/25 text-red-200 font-bold pointer-events-none animate-shake text-sm sm:text-base";
+                    }
+                }
+                if (i === state.quiz.current.ans && !isCorrect) {
+                    allBtns[i].className = "w-full text-left p-4 rounded-xl border-2 border-broth-400 bg-broth-500/20 text-broth-100 font-semibold border-dashed pointer-events-none text-sm sm:text-base";
+                }
+            }
+
+            if (isCorrect) {
+                state.quiz.correct++;
+                updateStreak(true);
+            } else {
+                state.quiz.retry.push(state.quiz.current);
+                updateStreak(false);
+            }
+
+            setTimeout(nextQuiz, 1100);
+        }
+
+        // =========================================================================
+        // TAB 3: 6-MARK EXTENDED RESPONSE LOGIC (36 Marks + Honesty Check)
+        // =========================================================================
+        function renderLong() {
+            const lCont = document.getElementById('long-list');
+            lCont.innerHTML = '';
+
+            const longTotal = Object.values(state.long.scores).reduce((a, b) => a + b, 0);
+            document.getElementById('long-score-live').innerText = longTotal;
+
+            if (state.long.current >= DATA.long.length) {
+                lCont.innerHTML = `
+                    <div class="text-center py-12 bg-culture-50 border border-culture-500 rounded-2xl text-culture-800">
+                        <i class="ph-fill ph-check-circle text-6xl mb-3 text-culture-600"></i>
+                        <h3 class="font-display text-2xl font-bold">All Six 6-Mark Questions Completed!</h3>
+                        <p class="mt-2 text-culture-700 font-medium">Total Extended Response Score: ${longTotal} / 36</p>
+                        <button onclick="state.long.current = 0; renderLong();" class="mt-5 px-5 py-2.5 bg-white border border-culture-200 text-culture-800 rounded-xl font-bold text-sm hover:bg-culture-100 transition-colors">Review Questions Again</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const i = state.long.current;
+            const item = DATA.long[i];
+            const isMarked = state.long.scores[i] !== undefined;
+            const currentAnswer = state.long.answers[i] || '';
+
+            const div = document.createElement('div');
+            div.className = "bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-sterile-200 animate-slide-in";
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-culture-50 text-culture-800 border border-culture-200 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-lg">Question ${i + 1} of 6</span>
+                    <div class="flex gap-2">
+                        ${i > 0 ? `<button onclick="state.long.current--; renderLong();" class="text-xs font-bold text-slate-500 hover:text-culture-700 px-2 py-1"><i class="ph-bold ph-arrow-left"></i> Prev</button>` : ''}
+                        ${i < 5 ? `<button onclick="state.long.current++; renderLong();" class="text-xs font-bold text-slate-500 hover:text-culture-700 px-2 py-1">Skip <i class="ph-bold ph-arrow-right"></i></button>` : ''}
+                    </div>
+                </div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-reactor-900 mb-4 leading-snug">${item.q}</h3>
+
+                <textarea id="long-in-${i}" class="w-full h-36 p-4 border-2 border-sterile-200 rounded-xl mb-4 outline-none focus:border-culture-600 bg-sterile-50 text-slate-800 text-sm sm:text-base" placeholder="Write your exam-standard response using precise OCR A terminology..." oninput="state.long.answers[${i}] = this.value" ${isMarked ? 'disabled' : ''}>${currentAnswer}</textarea>
+
+                ${!isMarked ? `<button onclick="revealLong(${i})" id="btn-reveal-${i}" class="w-full bg-reactor-900 hover:bg-reactor-800 text-white font-bold py-3.5 rounded-xl transition-colors shadow-sm">Submit &amp; Reveal Leveled Model Answers</button>` : ''}
+
+                <div id="long-fb-${i}" class="${isMarked ? '' : 'hidden'} mt-6 space-y-4">
+                    <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                        <strong class="text-crimson-600 block mb-1 text-sm uppercase tracking-wider">Low Level (1–2 Marks) — GCSE-style phrasing</strong>
+                        <p class="text-sm text-slate-800">${item.low}</p>
+                    </div>
+                    <div class="bg-broth-50 p-4 rounded-xl border border-broth-200">
+                        <strong class="text-broth-800 block mb-1 text-sm uppercase tracking-wider">Medium Level (3–4 Marks) — Good A-Level detail</strong>
+                        <p class="text-sm text-slate-800">${item.med}</p>
+                    </div>
+                    <div class="bg-culture-50 p-4 rounded-xl border border-culture-200">
+                        <strong class="text-culture-800 block mb-1 text-sm uppercase tracking-wider">High Level (5–6 Marks) — Full OCR A Mark-Scheme Precision</strong>
+                        <p class="text-sm text-slate-800 whitespace-pre-line leading-relaxed">${item.high}</p>
+                    </div>
+
+                    <div class="mt-4 border-t border-sterile-200 pt-4">
+                        <p class="font-bold text-reactor-900 mb-3 text-sm">Self-assess and award yourself marks (0–6):</p>
+                        <div class="flex gap-2 flex-wrap mb-5">
+                            ${[0, 1, 2, 3, 4, 5, 6].map(m => `
+                                <button onclick="setLongScore(${i}, ${m})" class="w-11 h-11 rounded-xl border-2 font-bold transition-all ${state.long.scores[i] === m ? 'bg-culture-600 text-white border-culture-700 shadow-md scale-110' : 'border-sterile-200 bg-white text-slate-700 hover:border-culture-500 hover:text-culture-700'}">${m}</button>
+                            `).join('')}
+                        </div>
+                        <button onclick="nextLong()" class="w-full bg-broth-600 hover:bg-broth-700 text-white font-bold py-3.5 rounded-xl transition-colors flex justify-center items-center gap-2 shadow-sm">
+                            ${i === 5 ? 'Finish Extended Response' : 'Next 6-Mark Question'} <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            lCont.appendChild(div);
+        }
+
+        function revealLong(i) {
+            document.getElementById(`long-in-${i}`).disabled = true;
+            document.getElementById(`btn-reveal-${i}`).classList.add('hidden');
+            document.getElementById(`long-fb-${i}`).classList.remove('hidden');
+        }
+
+        function setLongScore(qId, score) {
+            // Trigger Honesty Check modal whenever a student selects 5 or 6 marks
+            if (score >= 5) {
+                state.long.pendingHonesty = { qId, score };
+                document.getElementById('honesty-marks-label').innerText = score;
+                openModal('honesty-modal');
+                return;
+            }
+            applyLongScore(qId, score);
+        }
+
+        function confirmHonestyScore() {
+            if (!state.long.pendingHonesty) return;
+            const { qId, score } = state.long.pendingHonesty;
+            state.long.pendingHonesty = null;
+            closeModals();
+            applyLongScore(qId, score);
+        }
+
+        function applyLongScore(qId, score) {
+            state.long.scores[qId] = score;
+            if (score >= 4) updateStreak(true);
+            renderLong();
+        }
+
+        function nextLong() {
+            state.long.current++;
+            renderLong();
+        }
+
+        // =========================================================================
+        // TAB 4: BIOREACTOR & SCNT LAB (10 Marks — Dual Mode)
+        // =========================================================================
+        function getLabScore() {
+            const sorterTotal = state.lab.sorterStages[0].score + state.lab.sorterStages[1].score;
+            return Math.max(state.lab.svgScore, sorterTotal);
+        }
+
+        function updateLabScoreUI() {
+            document.getElementById('lab-score').innerText = getLabScore();
+        }
+
+        function toggleLabMode() {
+            const diagramEl = document.getElementById('lab-mode-diagram');
+            const sorterEl = document.getElementById('lab-mode-sorter');
+            const btn = document.getElementById('lab-mode-toggle');
+            const sub = document.getElementById('lab-subtitle');
+
+            if (state.lab.mode === 'diagram') {
+                state.lab.mode = 'sorter';
+                diagramEl.classList.add('hidden');
+                sorterEl.classList.remove('hidden');
+                btn.innerHTML = `<i class="ph-bold ph-swap"></i> Switch to Diagram Lab`;
+                sub.innerText = "Arrange each 5-step cloning workflow in chronological order using tap-to-swap or ▲/▼ buttons. (2 stages × 5 marks)";
+            } else {
+                state.lab.mode = 'diagram';
+                sorterEl.classList.add('hidden');
+                diagramEl.classList.remove('hidden');
+                btn.innerHTML = `<i class="ph-bold ph-swap"></i> Switch to Process Sorter`;
+                sub.innerText = "Tap a label from the bank, then tap the matching drop zone on the biotechnology diagram. (2 diagrams × 5 marks)";
+            }
+        }
+
+        // --- Mode A: SVG Tap-to-Place ---
+        function showSvgSlide(idx) {
+            clearSvgChip();
+            [0, 1].forEach(i => {
+                document.getElementById(`svg-slide-${i}`).classList.toggle('hidden', i !== idx);
+                const tabBtn = document.getElementById(`svg-tab-${i}`);
+                if (i === idx) {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-culture-600 bg-culture-600 text-white shadow-sm transition-all";
+                } else {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-sterile-200 bg-white text-slate-700 hover:border-culture-500 transition-all";
+                }
+            });
+        }
+
+        function clearSvgChip() {
+            document.querySelectorAll('.tap-chip.selected').forEach(el => el.classList.remove('selected'));
+            state.lab.activeChipId = null;
+            state.lab.activeChipEl = null;
+        }
+
+        function handleSvgChipClick(id, el) {
+            if (el.classList.contains('used')) return;
+            if (state.lab.activeChipEl === el) {
+                clearSvgChip();
+                return;
+            }
+            clearSvgChip();
+            el.classList.add('selected');
+            state.lab.activeChipId = id;
+            state.lab.activeChipEl = el;
+        }
+
+        function handleSvgZoneClick(expectedId, zoneEl) {
+            if (zoneEl.classList.contains('zone-locked')) return;
+            if (!state.lab.activeChipId) {
+                zoneEl.classList.add('animate-shake');
+                setTimeout(() => zoneEl.classList.remove('animate-shake'), 350);
+                return;
+            }
+
+            if (state.lab.activeChipId === expectedId) {
+                zoneEl.innerText = state.lab.activeChipEl.innerText;
+                zoneEl.classList.add('zone-locked');
+                state.lab.activeChipEl.classList.remove('selected');
+                state.lab.activeChipEl.classList.add('used');
+
+                state.lab.svgScore++;
+                updateLabScoreUI();
+                updateStreak(true);
+                clearSvgChip();
+            } else {
+                updateStreak(false);
+                zoneEl.classList.add('animate-shake', 'border-crimson-500', 'bg-red-50');
+                setTimeout(() => zoneEl.classList.remove('animate-shake', 'border-crimson-500', 'bg-red-50'), 420);
+            }
+        }
+
+        // --- Mode B: Fallback Process Sorter ---
+        function showSorterStage(idx) {
+            state.lab.selectedSwap = null;
+            [0, 1].forEach(i => {
+                document.getElementById(`sorter-stage-${i}`).classList.toggle('hidden', i !== idx);
+                const tabBtn = document.getElementById(`sort-tab-${i}`);
+                if (i === idx) {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-culture-600 bg-culture-600 text-white shadow-sm transition-all";
+                } else {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-sterile-200 bg-white text-slate-700 hover:border-culture-500 transition-all";
+                }
+            });
+        }
+
+        function renderSorterStage(stageIdx) {
+            const container = document.getElementById(`sorter-list-${stageIdx}`);
+            const stage = state.lab.sorterStages[stageIdx];
+            container.innerHTML = '';
+
+            stage.order.forEach((step, posIdx) => {
+                const isLocked = stage.locked[posIdx];
+                const isSelected = state.lab.selectedSwap &&
+                                   state.lab.selectedSwap.stageIdx === stageIdx &&
+                                   state.lab.selectedSwap.posIdx === posIdx;
+
+                const card = document.createElement('div');
+                card.className = `sort-card flex items-center gap-3 p-3.5 rounded-xl border-2 ${isLocked ? 'locked-correct cursor-default' : 'bg-sterile-50 border-sterile-200 hover:border-culture-400 cursor-pointer'} ${isSelected ? 'selected-swap' : ''}`;
+
+                const badge = document.createElement('div');
+                badge.className = `w-8 h-8 shrink-0 rounded-lg font-display font-bold flex items-center justify-center text-sm ${isLocked ? 'bg-broth-600 text-white' : 'bg-reactor-900 text-culture-400'}`;
+                badge.innerHTML = isLocked ? `<i class="ph-bold ph-check"></i>` : `${posIdx + 1}`;
+
+                const textEl = document.createElement('div');
+                textEl.className = "flex-1 text-sm font-medium text-slate-800";
+                textEl.innerText = step.text;
+                if (!isLocked) {
+                    textEl.onclick = () => handleSorterTap(stageIdx, posIdx);
+                }
+
+                const controls = document.createElement('div');
+                controls.className = "flex flex-col gap-1 shrink-0";
+                if (!isLocked) {
+                    const upBtn = document.createElement('button');
+                    upBtn.type = "button";
+                    upBtn.className = "p-1.5 rounded-lg bg-white border border-sterile-200 hover:bg-culture-50 text-slate-600 disabled:opacity-30";
+                    upBtn.innerHTML = `<i class="ph-bold ph-caret-up text-xs"></i>`;
+                    upBtn.disabled = posIdx === 0 || stage.locked[posIdx - 1];
+                    upBtn.onclick = (e) => { e.stopPropagation(); swapSorterSteps(stageIdx, posIdx, posIdx - 1); };
+
+                    const downBtn = document.createElement('button');
+                    downBtn.type = "button";
+                    downBtn.className = "p-1.5 rounded-lg bg-white border border-sterile-200 hover:bg-culture-50 text-slate-600 disabled:opacity-30";
+                    downBtn.innerHTML = `<i class="ph-bold ph-caret-down text-xs"></i>`;
+                    downBtn.disabled = posIdx === 4 || stage.locked[posIdx + 1];
+                    downBtn.onclick = (e) => { e.stopPropagation(); swapSorterSteps(stageIdx, posIdx, posIdx + 1); };
+
+                    controls.appendChild(upBtn);
+                    controls.appendChild(downBtn);
+                } else {
+                    controls.innerHTML = `<span class="text-xs font-bold text-broth-800 bg-broth-100 px-2 py-1 rounded">Step ${posIdx + 1}</span>`;
+                }
+
+                card.appendChild(badge);
+                card.appendChild(textEl);
+                card.appendChild(controls);
+                container.appendChild(card);
+            });
+
+            document.getElementById(`sorter-badge-${stageIdx}`).innerText = `${stage.score} / 5 Locked`;
+            updateLabScoreUI();
+        }
+
+        function handleSorterTap(stageIdx, posIdx) {
+            const stage = state.lab.sorterStages[stageIdx];
+            if (stage.locked[posIdx]) return;
+            if (!state.lab.selectedSwap || state.lab.selectedSwap.stageIdx !== stageIdx) {
+                state.lab.selectedSwap = { stageIdx, posIdx };
+                renderSorterStage(stageIdx);
+            } else if (state.lab.selectedSwap.posIdx === posIdx) {
+                state.lab.selectedSwap = null;
+                renderSorterStage(stageIdx);
+            } else {
+                const fromPos = state.lab.selectedSwap.posIdx;
+                state.lab.selectedSwap = null;
+                swapSorterSteps(stageIdx, fromPos, posIdx);
+            }
+        }
+
+        function swapSorterSteps(stageIdx, fromPos, toPos) {
+            const stage = state.lab.sorterStages[stageIdx];
+            if (stage.locked[fromPos] || stage.locked[toPos]) return;
+            const temp = stage.order[fromPos];
+            stage.order[fromPos] = stage.order[toPos];
+            stage.order[toPos] = temp;
+            renderSorterStage(stageIdx);
+        }
+
+        function checkSorterOrder(stageIdx) {
+            const stage = state.lab.sorterStages[stageIdx];
+            let newlyLocked = 0;
+            let wrong = 0;
+
+            stage.order.forEach((step, posIdx) => {
+                if (!stage.locked[posIdx]) {
+                    if (step.id === posIdx + 1) {
+                        stage.locked[posIdx] = true;
+                        newlyLocked++;
+                    } else {
+                        wrong++;
+                    }
+                }
+            });
+
+            stage.score = stage.locked.filter(Boolean).length;
+            const fb = document.getElementById(`sorter-fb-${stageIdx}`);
+            fb.classList.remove('hidden', 'bg-broth-50', 'text-broth-800', 'bg-culture-50', 'text-culture-800');
+
+            if (stage.score === 5) {
+                fb.classList.add('bg-broth-50', 'text-broth-800');
+                fb.innerText = "Perfect chronological order! All 5 steps locked (+5/5 marks).";
+                document.getElementById(`sorter-check-${stageIdx}`).classList.add('hidden');
+                updateStreak(true);
+            } else {
+                fb.classList.add('bg-culture-50', 'text-culture-800');
+                fb.innerText = `${stage.score} of 5 steps are in the correct position. Reorder the remaining ${wrong} step(s) and check again.`;
+                if (newlyLocked > 0) updateStreak(true);
+                else updateStreak(false);
+            }
+            renderSorterStage(stageIdx);
+        }
+
+        // =========================================================================
+        // TAB 5: ACTION PLAN GATE & RESOURCES (Bonus up to +6 marks)
+        // =========================================================================
+        function toggleAction(action) {
+            const cb = document.getElementById(`chk-${action}`);
+            if (action === 'none') {
+                if (cb.checked) {
+                    ['pastPapers', 'rewatchPAGs', 'flashcards', 'glossary', 'copyWork', 'seeTeacher'].forEach(a => {
+                        document.getElementById(`chk-${a}`).checked = false;
+                        actionState[a] = false;
+                    });
+                }
+            } else {
+                if (cb.checked) {
+                    document.getElementById('chk-none').checked = false;
+                    actionState.none = false;
+                }
+            }
+            actionState[action] = cb.checked;
+
+            document.getElementById('input-flashcards').classList.toggle('hidden', !actionState.flashcards);
+            document.getElementById('input-glossary').classList.toggle('hidden', !actionState.glossary);
+            document.getElementById('input-copyWork').classList.toggle('hidden', !actionState.copyWork);
+            document.getElementById('input-seeTeacher').classList.toggle('hidden', !actionState.seeTeacher);
+        }
+
+        function submitActionPlan() {
+            if (actionState.flashcards) actionState.flashcardTopic = document.getElementById('val-flashcards').value.trim();
+            if (actionState.glossary) actionState.glossaryWords = document.getElementById('val-glossary').value.trim();
+            if (actionState.copyWork) {
+                actionState.copyWho = document.getElementById('val-copyWho').value.trim();
+                actionState.copyDate = document.getElementById('val-copyDate').value.trim();
+            }
+            if (actionState.seeTeacher) actionState.teacherDate = document.getElementById('val-seeTeacher').value.trim();
+
+            actionState.submitted = true;
+            document.getElementById('action-plan-section').classList.add('hidden');
+            document.getElementById('resources-grid').classList.remove('hidden');
+            document.getElementById('resources-intro').innerText = "Exam Prep, PAG 7 & Immobilised Enzyme guides unlocked! Use these resources to complete your action plan.";
+        }
+
+        function calculateBonusAndList() {
+            let rawBonus = 0;
+            let actionListHtml = "";
+
+            if (actionState.pastPapers) {
+                rawBonus += 3;
+                actionListHtml += "<div>• Complete OCR A Module 6.2.1 Cloning &amp; Biotechnology past papers</div>";
+            }
+            if (actionState.rewatchPAGs) {
+                rawBonus += 3;
+                actionListHtml += "<div>• Review PAG 7 serial dilution &amp; immobilised enzyme methods</div>";
+            }
+            if (actionState.flashcards) {
+                if (actionState.flashcardTopic) rawBonus += 3;
+                actionListHtml += `<div>• Flashcards (Weak topic: <span class="font-bold text-reactor-900">${escapeHtml(actionState.flashcardTopic || 'Not specified')}</span>)</div>`;
+            }
+            if (actionState.glossary) {
+                if (actionState.glossaryWords) rawBonus += 3;
+                actionListHtml += `<div>• Glossary (Words: <span class="font-bold text-reactor-900">${escapeHtml(actionState.glossaryWords || 'Not specified')}</span>)</div>`;
+            }
+            if (actionState.copyWork) {
+                if (actionState.copyWho || actionState.copyDate) rawBonus += 3;
+                actionListHtml += `<div>• Copy missed notes (From: <span class="font-bold text-reactor-900">${escapeHtml(actionState.copyWho || 'N/A')}</span> on <span class="font-bold text-reactor-900">${escapeHtml(actionState.copyDate || 'N/A')}</span>)</div>`;
+            }
+            if (actionState.seeTeacher) {
+                if (actionState.teacherDate) rawBonus += 3;
+                actionListHtml += `<div>• See teacher for help (Date: <span class="font-bold text-reactor-900">${escapeHtml(actionState.teacherDate || 'N/A')}</span>)</div>`;
+            }
+
+            if (actionState.none || actionListHtml === "") {
+                actionListHtml = "<div class='italic text-slate-400'>No reflection actions selected.</div>";
+            }
+
+            const cappedBonus = Math.min(rawBonus, 6);
+            return { bonus: cappedBonus, html: actionListHtml };
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        // =========================================================================
+        // TAB 6: DASHBOARD, MODALS & SCORECARD REPORT (Out of 100)
+        // =========================================================================
+        function updateDashboard() {
+            const longTotal = Object.values(state.long.scores).reduce((a, b) => a + b, 0);
+            const labTotal = getLabScore();
+            const { bonus } = calculateBonusAndList();
+
+            document.getElementById('dash-match').innerText = state.match.solved.length;
+            document.getElementById('dash-quiz').innerText = state.quiz.correct;
+            document.getElementById('dash-long').innerText = longTotal;
+            document.getElementById('dash-lab').innerText = labTotal;
+            document.getElementById('dash-bonus').innerText = bonus;
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (id === 'name-modal') {
+                document.getElementById('name-error').classList.add('hidden');
+                document.getElementById('student-name-input').focus();
+            }
+        }
+
+        function closeModals() {
+            ['name-modal', 'scorecard-modal', 'modal-fermenter', 'modal-enzymes', 'modal-pag7', 'honesty-modal', 'high-score-modal'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+            state.long.pendingHonesty = null;
+        }
+
+        function closeHighScoreModal() {
+            const el = document.getElementById('high-score-modal');
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function generateScorecard() {
+            const nameInput = document.getElementById('student-name-input');
+            const name = nameInput.value.trim();
+            if (!name) {
+                document.getElementById('name-error').classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+
+            closeModals();
+
+            const matchScore = state.match.solved.length;
+            const quizScore = state.quiz.correct;
+            const labScore = getLabScore();
+            const longTotal = Object.values(state.long.scores).reduce((a, b) => a + b, 0);
+            const { bonus, html } = calculateBonusAndList();
+
+            const total = matchScore + quizScore + labScore + longTotal + bonus; // Max 100
+            const percent = Math.round((total / 100) * 100);
+
+            document.getElementById('sc-name').innerText = name;
+            document.getElementById('sc-match').innerText = matchScore;
+            document.getElementById('sc-quiz').innerText = quizScore;
+            document.getElementById('sc-lab').innerText = labScore;
+            document.getElementById('sc-long').innerText = longTotal;
+            document.getElementById('sc-bonus').innerText = bonus;
+            document.getElementById('sc-action-list').innerHTML = html;
+            document.getElementById('sc-total').innerText = total;
+            document.getElementById('sc-percent').innerText = percent;
+            document.getElementById('sc-timestamp').innerText = new Date().toLocaleString('en-GB');
+
+            openModal('scorecard-modal');
+
+            // Trigger celebratory pop-up on top of the scorecard if final score is over 75
+            if (total > 75) {
+                document.getElementById('high-score-val').innerText = total;
+                openModal('high-score-modal');
+            }
+
+            // UK English (en-GB) Web Speech API sign-off
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(
+                        `Well done ${name}. Thank you for locking in to your Cloning and Biotechnology revision today.`
+                    );
+                    utterance.lang = 'en-GB';
+                    const voices = window.speechSynthesis.getVoices();
+                    const ukVoice = voices.find(v => v.lang === 'en-GB');
+                    if (ukVoice) utterance.voice = ukVoice;
+                    window.speechSynthesis.speak(utterance);
+                }
+            } catch (err) {
+                // Fail silently if speech synthesis is restricted
+            }
+        }
+    </script>
+</body>
+</html>
